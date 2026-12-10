@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Office temp files
+~$*.pptx
+~$*.docx
+~$*.xlsx
+Thumbs.db
+.DS_Store
+
+# Unrelated / superseded files
+BaoCao_DoAn_A01_ThuDuc_FloodWarning*.pptx
+D05_LOLBins_Presentation.pptx

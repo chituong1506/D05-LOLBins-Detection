@@ -1,0 +1,65 @@
+== Đọc và gộp toàn bộ Sysmon logs (process + network + file) ==
+  đọc D:\HK5_2026\NT230\Project\D05_data\background\sysmon_background.jsonl -> 4348 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch1\sysmon_batch1.jsonl -> 1442 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch2\sysmon_batch2.jsonl -> 2312 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch3\sysmon_batch3.jsonl -> 2321 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch4\sysmon_batch4.jsonl -> 5639 dòng
+Khử trùng lặp: 16062 -> 7322 dòng (loại 8740)
+
+== Đọc ground truth + background windows ==
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch1\ground_truth_batch1.csv -> 260 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch2\ground_truth_batch2.csv -> 520 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch3\ground_truth_batch3.csv -> 520 dòng
+  đọc D:\HK5_2026\NT230\Project\D05_data\batch4\ground_truth_batch4.csv -> 320 dòng
+Ground truth khử trùng lặp: 1620 -> 840 dòng
+
+== Gán nhãn các event LOLBin ==
+Số event process-create của mshta/certutil: 669
+Phân bố nhãn:
+label
+malicious_sim    360
+benign           304
+unlabeled          5
+Name: count, dtype: int64
+
+== Dựng chỉ mục tiến trình để tra cứu nhanh ==
+  process-create: 2427 | network: 492 | file-create: 1605
+
+== Tính điểm chuỗi (cửa sổ 30s) ==
+
+== Kết quả Lớp 3 (Chain/Graph) ==
+TP=360  FP=240  FN=0  TN=64
+Precision=0.600  Recall=1.000  F1=0.750  FPR=0.789
+
+== Theo từng scenario_id ==
+                           flagged  total  flag_rate
+scenario_id label                                   
+B01         benign              60     60        1.0
+B02         benign              60     60        1.0
+B03         benign              60     60        1.0
+B04         benign               0     60        0.0
+B05         benign              60     60        1.0
+BG          benign               0      4        0.0
+P01         malicious_sim       60     60        1.0
+P02         malicious_sim       60     60        1.0
+P03         malicious_sim       20     20        1.0
+P04         malicious_sim       60     60        1.0
+V01         malicious_sim       60     60        1.0
+V02         malicious_sim       20     20        1.0
+V03         malicious_sim       20     20        1.0
+V04         malicious_sim       60     60        1.0
+
+== Phân bố lý do (chain_reason không rỗng) ==
+chain_reason
+sinh 1 tiến trình con                                                                      179
+chuỗi 2 tầng bất thường (powershell.exe -> cmd.exe); ghi file vào thư mục user-writable    120
+ghi file vào thư mục user-writable                                                          63
+ghi file vào thư mục user-writable; sinh 1 tiến trình con                                   61
+chuỗi 2 tầng bất thường (powershell.exe -> cmd.exe)                                         60
+chuỗi 2 tầng bất thường (cmd.exe -> powershell.exe); ghi file vào thư mục user-writable     59
+2 kết nối mạng trong 30s; ghi file vào thư mục user-writable; sinh 1 tiến trình con         40
+1 kết nối mạng trong 30s; ghi file vào thư mục user-writable                                17
+chuỗi 2 tầng bất thường (cmd.exe -> powershell.exe)                                          1
+Name: count, dtype: int64
+
+Đã ghi chain_predictions.csv

@@ -1,0 +1,43 @@
+== Chia train/test theo scenario_id ==
+  Nhãn 'benign': 6 scenario -> test: ['BG', 'B01']
+  Nhãn 'malicious_sim': 8 scenario -> test: ['P01', 'V02']
+Train: 520 dòng (10 scenario)
+Test:  144 dòng (4 scenario) -> ['B01', 'BG', 'P01', 'V02']
+
+== Kết quả Lớp 2 (ML - RandomForest) trên tập test (scenario chưa thấy lúc train) ==
+TP=80  FP=0  FN=0  TN=64
+Precision=1.000  Recall=1.000  F1=1.000  FPR=0.000
+
+== Feature importance (top 15) ==
+cmdline_has_url                   0.251682
+cmdline_length                    0.247409
+parent_cmdline_length             0.163658
+cmdline_target_in_userwritable    0.095655
+cmdline_has_decode                0.049581
+cmdline_has_encode                0.036961
+cmdline_has_store                 0.032142
+original_filename_MSHTA.EXE       0.031952
+original_filename_CertUtil.exe    0.028334
+parent_name_powershell.exe        0.021265
+parent_name_cmd.exe               0.020192
+cmdline_has_urlcache              0.010779
+parent_name_winword.exe           0.006293
+parent_is_standard                0.004098
+path_is_programfiles              0.000000
+
+== Theo từng scenario_id trong tập test ==
+                           flagged  total  flag_rate
+scenario_id label                                   
+B01         benign               0     60        0.0
+BG          benign               0      4        0.0
+P01         malicious_sim       60     60        1.0
+V02         malicious_sim       20     20        1.0
+
+== False Positives trên tập test ==
+(không có)
+
+== False Negatives trên tập test ==
+(không có)
+
+Đã lưu model: model.joblib
+Đã lưu dự đoán tập test: ml_predictions.csv

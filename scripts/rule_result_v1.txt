@@ -1,0 +1,89 @@
+== Kết quả Lớp 1 (Rule-based) ==
+TP=360  FP=60  FN=0  TN=244
+Precision=0.857  Recall=1.000  F1=0.923  FPR=0.197
+
+== Theo từng scenario_id (để làm bảng mục B 'trước/sau biến thể') ==
+                           flagged  total  flag_rate
+scenario_id label                                   
+B01         benign               0     60        0.0
+B02         benign               0     60        0.0
+B03         benign               0     60        0.0
+B04         benign               0     60        0.0
+B05         benign              60     60        1.0
+BG          benign               0      4        0.0
+P01         malicious_sim       60     60        1.0
+P02         malicious_sim       60     60        1.0
+P03         malicious_sim       20     20        1.0
+P04         malicious_sim       60     60        1.0
+V01         malicious_sim       60     60        1.0
+V02         malicious_sim       20     20        1.0
+V03         malicious_sim       20     20        1.0
+V04         malicious_sim       60     60        1.0
+
+== False Positives (benign bị flag nhầm) ==
+scenario_id                                             CommandLine                          rule_reason
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+        B05 mshta.exe  "C:\Program Files\LabHelpdesk\helpdesk.hta"  khoảng trắng bất thường sau tên lệnh
+
+== False Negatives (malicious bị bỏ sót) ==
+(không có)
+
+Đã ghi rule_predictions.csv
