@@ -47,7 +47,7 @@ GRAY_LINE = RGBColor(0xDC, 0xE6, 0xF2)
 GRAY_SOFT = RGBColor(0xF1, 0xF5, 0xF9)
 
 FONT = "Segoe UI"
-TOTAL_SLIDES = 18
+TOTAL_SLIDES = 19
 
 
 def set_bg(slide, color):
@@ -374,11 +374,51 @@ def build_presentation():
         add_card(s4, gx, 5.25, 3.83, 1.5, gt, body=gd, fill=gf, border=gb, title_color=gc, title_size=14, body_size=12.5)
 
     # =========================================================================
-    # SLIDE 5: TỔNG QUAN PIPELINE HỆ THỐNG (Visual Block Flowchart like ref!)
+    # SLIDE 5: LOLBINS LÀ GÌ & CHUỖI TẤN CÔNG (ATTACK CHAIN)
+    # =========================================================================
+    s_ac = prs.slides.add_slide(blank)
+    add_content_chrome(s_ac, "LOLBins là gì & Chuỗi tấn công (Attack Chain)",
+                       "Khái niệm Living-off-the-Land Binaries và 5 bước của một cuộc tấn công thực tế", 5)
+
+    # Top definition banner
+    add_rect(s_ac, 0.65, 1.72, 12.03, 1.15, fill=BLUE_SOFT, border=BLUE, border_pt=1.5, rounded=True)
+    add_text(s_ac, 0.95, 1.84, 11.43, 0.9,
+             "LOLBins (Living-off-the-Land Binaries): Các tệp thực thi hợp pháp do Microsoft cài sẵn trên Windows (mang chữ ký số hợp lệ), bị kẻ tấn công lợi dụng để thực thi mã, tải và giải mã payload nhằm qua mặt phần mềm diệt virus truyền thống.",
+             size=15, bold=True, color=NAVY, valign=MSO_ANCHOR.MIDDLE)
+
+    # Section label above flowchart
+    add_text(s_ac, 0.65, 3.18, 12.03, 0.36, "Chuỗi tấn công điển hình (Attack Chain) khi lạm dụng LOLBins:",
+             size=14.5, bold=True, color=NAVY)
+
+    # 5-step Attack Chain flowchart (spacious & centered vertically)
+    chain_steps = [
+        ("1. Initial Access", "File đính kèm / macro\nsinh winword, cmd\n(Xâm nhập ban đầu)", GRAY_SOFT, GRAY_LINE, TEXT_MUTED, "Khởi phát"),
+        ("2. Proxy Execution", "Gọi mshta / certutil\n+ đổi tên, lồng tầng\n(MITRE T1218)", BLUE_SOFT, BLUE, NAVY, "Sysmon EID 1"),
+        ("3. Tool Transfer", "Tải script / payload\ntừ máy chủ qua HTTP\n(MITRE T1105)", ORANGE_SOFT, ORANGE, ORANGE, "Sysmon EID 3"),
+        ("4. Decode & Stage", "Giải mã Base64,\nghi vùng user-writable\n(MITRE T1140)", GREEN_SOFT, GREEN, GREEN, "Sysmon EID 11"),
+        ("5. Post-Exploit", "Persistence, LSASS,\nExfiltration dữ liệu\n(Hậu khai thác)", RED_SOFT, RED_BORDER, RED, "Hậu khai thác"),
+    ]
+    cx = 0.55
+    cw = 2.12
+    for i, (ct, cd, cf, cb, ctc, tag) in enumerate(chain_steps):
+        add_rect(s_ac, cx, 3.68, cw, 2.55, fill=cf, border=cb, border_pt=1.6, rounded=True)
+        add_text(s_ac, cx + 0.08, 3.84, cw - 0.16, 0.4, ct, size=13.5, bold=True, color=ctc, align=PP_ALIGN.CENTER)
+        add_text(s_ac, cx + 0.08, 4.3, cw - 0.16, 1.15, cd, size=12, color=TEXT_DARK, align=PP_ALIGN.CENTER)
+        pill_bg = WHITE if i in (0, 4) else cb
+        pill_fg = ctc if i in (0, 4) else WHITE
+        add_rect(s_ac, cx + 0.16, 5.65, cw - 0.32, 0.38, fill=pill_bg, border=cb, border_pt=1.0, rounded=True)
+        add_text(s_ac, cx + 0.16, 5.66, cw - 0.32, 0.36, tag, size=11, bold=True, color=pill_fg,
+                 align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+        if i < len(chain_steps) - 1:
+            add_arrow(s_ac, cx + cw + 0.05, 4.82, w=0.28, h=0.24, color=NAVY)
+        cx += cw + 0.38
+
+    # =========================================================================
+    # SLIDE 6: TỔNG QUAN PIPELINE HỆ THỐNG (Visual Block Flowchart like ref!)
     # =========================================================================
     s5 = prs.slides.add_slide(blank)
     add_content_chrome(s5, "Tổng quan Pipeline hệ thống",
-                       "Luồng xử lý từ trái sang phải: thu thập → gán nhãn → phát hiện đa lớp → giải thích", 5)
+                       "Luồng xử lý từ trái sang phải: thu thập → gán nhãn → phát hiện đa lớp → giải thích", 6)
 
     blocks = [
         ("1. Lab & Sysmon", "VM Windows 10\n13 kịch bản + BG\nEID 1, 3, 11, 22", BLUE_SOFT, BLUE_BORDER, NAVY),
@@ -420,7 +460,7 @@ def build_presentation():
     # =========================================================================
     s7 = prs.slides.add_slide(blank)
     add_content_chrome(s7, "Kiến trúc Lab & An toàn thực nghiệm",
-                       "Cô lập hoàn toàn trong VMware Host-only — không Internet, không payload phá hoại", 7)
+                       "Cô lập hoàn toàn trong VMware Host-only — không Internet, không payload phá hoại", 8)
     add_image_fit(s7, IMG_ARCH, 0.65, 1.55, 6.3, 5.2, frame=True)
 
     safety_cards = [
@@ -438,7 +478,7 @@ def build_presentation():
     # =========================================================================
     s8 = prs.slides.add_slide(blank)
     add_content_chrome(s8, "Tập dữ liệu: 13 kịch bản + nền BG (664 mẫu sạch)",
-                       "Tổng hợp từ log Sysmon sau khi khử trùng lặp và lọc theo OriginalFileName", 8)
+                       "Tổng hợp từ log Sysmon sau khi khử trùng lặp và lọc theo OriginalFileName", 9)
 
     # 3 KPI cards
     kpis = [
@@ -480,7 +520,7 @@ def build_presentation():
     # =========================================================================
     s9 = prs.slides.add_slide(blank)
     add_content_chrome(s9, "Biến thể né tránh (V01–V04) & So sánh luồng thực thi",
-                       "So sánh trực quan luồng đơn tầng (P01) và chuỗi 2 tầng kèm URL (V04)", 9)
+                       "So sánh trực quan luồng đơn tầng (P01) và chuỗi 2 tầng kèm URL (V04)", 10)
 
     variants = [
         ("V01 — Obfuscation", "MsHtA.eXe (case lạ)\n→ Bắt qua path & case", BLUE),
@@ -561,7 +601,7 @@ def build_presentation():
     # =========================================================================
     s11 = prs.slides.add_slide(blank)
     add_content_chrome(s11, "Lớp 1 (Rule-based) & Lớp 2 (Machine Learning)",
-                       "Phát hiện tức thời ngay tại thời điểm ProcessCreate (Sysmon EID 1)", 11)
+                       "Phát hiện tức thời ngay tại thời điểm ProcessCreate (Sysmon EID 1)", 12)
 
     # Left column: Layer 1
     add_rect(s11, 0.65, 1.55, 5.8, 5.2, fill=WHITE, border=BLUE_BORDER, border_pt=1.5, rounded=True)
@@ -613,7 +653,7 @@ def build_presentation():
     # =========================================================================
     s12 = prs.slides.add_slide(blank)
     add_content_chrome(s12, "Lớp 3 (Chain/Graph Correlation) & Ensemble 3 lớp",
-                       "Tương quan đa sự kiện Sysmon trong cửa sổ 30 giây và cơ chế bỏ phiếu kết hợp", 12)
+                       "Tương quan đa sự kiện Sysmon trong cửa sổ 30 giây và cơ chế bỏ phiếu kết hợp", 13)
 
     # Top flow diagram: 3 EID inputs -> Correlator -> 4 Signals
     eids = [
@@ -671,7 +711,7 @@ def build_presentation():
     # =========================================================================
     s14 = prs.slides.add_slide(blank)
     add_content_chrome(s14, "Phân tích lỗi & Tinh chỉnh Detector (v1 → v2)",
-                       "Quá trình gỡ False Positive thực tế — điểm nhấn quan trọng nhất của đồ án", 14)
+                       "Quá trình gỡ False Positive thực tế — điểm nhấn quan trọng nhất của đồ án", 15)
 
     # Row 1: Layer 1 v1 -> v2
     add_rect(s14, 0.65, 1.58, 3.1, 1.95, fill=RED_SOFT, border=RED_BORDER, border_pt=1.4, rounded=True)
@@ -729,7 +769,7 @@ def build_presentation():
     # =========================================================================
     s15 = prs.slides.add_slide(blank)
     add_content_chrome(s15, "Kết quả cuối cùng & So sánh công bằng",
-                       "Cả 3 lớp và Ensemble đều đạt F1 = 1.000, FPR = 0.000 sau khi tinh chỉnh v2", 15)
+                       "Cả 3 lớp và Ensemble đều đạt F1 = 1.000, FPR = 0.000 sau khi tinh chỉnh v2", 16)
 
     # Main table (5 clean columns: drop redundant TP/TN raw counts)
     t15 = s15.shapes.add_table(6, 5, Inches(0.65), Inches(1.65), Inches(8.6), Inches(3.85))
@@ -772,7 +812,7 @@ def build_presentation():
     # =========================================================================
     s16 = prs.slides.add_slide(blank)
     add_content_chrome(s16, "Ablation Study & Giải thích mô hình (SHAP)",
-                       "Tự kiểm chứng điểm yếu ẩn sau kết quả F1 = 1.000 trên cả 3 lớp", 16)
+                       "Tự kiểm chứng điểm yếu ẩn sau kết quả F1 = 1.000 trên cả 3 lớp", 17)
 
     # Left: 3 Ablation finding cards (clean, 1 key metric per layer)
     add_card(
@@ -813,7 +853,7 @@ def build_presentation():
     # =========================================================================
     s17 = prs.slides.add_slide(blank)
     add_content_chrome(s17, "Điểm mạnh, Giới hạn & Hướng phát triển",
-                       "Đánh giá trung thực dưới góc nhìn kỹ thuật phòng thủ & bề mặt né tránh", 17)
+                       "Đánh giá trung thực dưới góc nhìn kỹ thuật phòng thủ & bề mặt né tránh", 18)
 
     add_card(
         s17, 0.65, 1.6, 3.83, 5.15,
@@ -851,41 +891,25 @@ def build_presentation():
     )
 
     # =========================================================================
-    # SLIDE 18: XIN CẢM ƠN & Q&A (Deep Navy-Blue closing slide, like ref!)
+    # SLIDE 18: XIN CẢM ƠN (Gọn gàng: chỉ Xin cảm ơn! + Diệc Chí Tường)
     # =========================================================================
     s18 = prs.slides.add_slide(blank)
     set_bg(s18, NAVY)
     add_rect(s18, 9.6, 0, 3.733, 7.5, fill=NAVY_MID)
     add_rect(s18, 9.6, 0, 0.14, 7.5, fill=BLUE)
-    # Decorative nodes
     for nx, ny in [(10.5, 2.2), (10.5, 3.6), (10.5, 5.0), (11.6, 2.9), (11.6, 4.3), (12.5, 3.6)]:
         add_oval(s18, nx, ny, 0.18, 0.18, fill=BLUE_LIGHT)
 
-    add_text(s18, 1.0, 1.35, 8.0, 1.1, "Xin cảm ơn!", size=48, bold=True, color=WHITE)
-    add_text(s18, 1.0, 2.45, 8.0, 0.55, "Câu hỏi và thảo luận (Q&A)", size=22, color=BLUE_LIGHT)
-    add_rect(s18, 1.0, 3.18, 2.2, 0.07, fill=ORANGE)
+    add_text(s18, 1.1, 2.35, 8.0, 1.2, "Xin cảm ơn!", size=54, bold=True, color=WHITE)
+    add_rect(s18, 1.1, 3.72, 2.2, 0.08, fill=ORANGE)
+    add_text(s18, 1.1, 4.15, 8.0, 0.65, "Diệc Chí Tường", size=26, bold=True, color=BLUE_LIGHT)
 
-    takeaways = [
-        "1. Pipeline phòng thủ LOLBins an toàn, tái lập được trên Sysmon.",
-        "2. Kết hợp Rule + ML + Chain giúp bù trừ bề mặt né tránh (Defense-in-Depth).",
-        "3. Error Analysis & Ablation/SHAP giúp phát hiện sớm nhiễu lab & shortcut learning.",
-    ]
-    for i, tk in enumerate(takeaways):
-        add_rect(s18, 1.0, 3.55 + i * 0.72, 8.0, 0.56, fill=NAVY_MID, border=BLUE, border_pt=1.0, rounded=True)
-        add_text(s18, 1.2, 3.63 + i * 0.72, 7.6, 0.4, tk, size=13, color=WHITE, valign=MSO_ANCHOR.MIDDLE)
-
-    add_text(s18, 1.0, 6.25, 8.0, 0.4,
-             "‹Họ tên người trình bày›  ·  ‹MSSV›@gm.uit.edu.vn",
-             size=13.5, bold=True, color=WHITE)
-    add_text(s18, 1.0, 6.65, 8.0, 0.35,
-             "Trường Đại học Công nghệ Thông tin, ĐHQG-HCM  |  NT230 — Đồ án D05",
-             size=11.5, color=RGBColor(0x93, 0xC5, 0xFD))
-
+    out_v2 = ROOT / "D05_LOLBins_Presentation_v2.pptx"
     try:
-        prs.save(str(OUT_PATH))
-        saved = OUT_PATH
+        prs.save(str(out_v2))
+        saved = out_v2
     except PermissionError:
-        saved = ROOT / "D05_LOLBins_Presentation_v2.pptx"
+        saved = ROOT / "D05_LOLBins_Presentation_v3.pptx"
         prs.save(str(saved))
     print(f"Đã tạo thành công: {saved} ({len(prs.slides)} slides)")
 
