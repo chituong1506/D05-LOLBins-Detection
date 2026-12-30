@@ -26,6 +26,8 @@ LOGO_PATH = Path(r"C:\Users\Admin\.gemini\antigravity\brain\94ca0c70-e265-40b5-a
 IMG_ARCH = ROOT / "Kiến trúc hệ thống.png"
 IMG_P01 = ROOT / "Sơ đồ luồng P01.png"
 IMG_V04 = ROOT / "Sơ đồ luồng V04.png"
+IMG_LAB_VM = ROOT / "figures" / "lab_vm_v02_sysmon.png"
+IMG_LAB_HTTP = ROOT / "figures" / "lab_host_http_server.png"
 IMG_SHAP = ROOT / "scripts" / "shap_bar.png"
 
 BLACK = RGBColor(0x00, 0x00, 0x00)
@@ -470,9 +472,11 @@ def build_report():
     rlh.font.color.rgb = BLACK
 
     for item in [
-        "Hình 3.1: Kiến trúc tổng thể phòng lab và luồng thu thập Sysmon Telemetry.",
+        "Hình 3.1: Kiến trúc tổng thể hệ thống lab cô lập và pipeline phát hiện D05.",
         "Hình 3.2: Mô hình luồng thực thi kịch bản đơn tầng P01 (EID 1 và EID 11).",
-        "Hình 3.3: Mô hình luồng lý thuyết chuỗi 2 tầng V04.",
+        "Hình 3.3: Mô hình luồng chuỗi 2 tầng V04 (phân biệt thực nghiệm EID 1/11 và EID 3 không ghi nhận).",
+        "Hình 3.4: Ảnh chụp thực nghiệm trên máy ảo Windows 10 (thực thi biến thể V02/cu.exe và Sysmon Event Viewer).",
+        "Hình 3.5: Ảnh chụp nhật ký HTTP Server trên máy host ghi nhận truy vấn từ máy ảo 192.168.153.162.",
         "Hình 5.1: Biểu đồ cột ngang SHAP xếp hạng mức ảnh hưởng trung bình của các đặc trưng (Lớp 2).",
         "Bảng 0.1: Các thuật ngữ và từ viết tắt sử dụng trong báo cáo.",
         "Bảng 3.1: Thông số cấu hình môi trường thực nghiệm.",
@@ -530,15 +534,15 @@ def build_report():
 
     add_body(
         doc,
-        "Trong các chiến dịch tấn công mạng hiện đại, kỹ thuật Living-off-the-Land (lạm dụng các công cụ hợp pháp có sẵn của hệ điều hành Windows — LOLBins) ngày càng phổ biến nhằm né tránh các cơ chế phát hiện dựa trên chữ ký tệp truyền thống [1, 2]. Đồ án D05 tập trung nghiên cứu cơ chế lạm dụng và xây dựng hệ thống phát hiện đa lớp đối với hai LOLBin kinh điển là mshta.exe (MITRE ATT&CK T1218.005) và certutil.exe (T1105, T1140) [3, 4, 5]."
+        "Trong các chiến dịch tấn công mạng hiện đại, kỹ thuật Living-off-the-Land (lạm dụng các công cụ hợp pháp có sẵn của hệ điều hành Windows — LOLBins) ngày càng phổ biến nhằm né tránh các cơ chế phát hiện dựa trên chữ ký tệp truyền thống [1, 2, 12]. Đồ án D05 tập trung nghiên cứu cơ chế lạm dụng và xây dựng hệ thống phát hiện đa lớp đối với hai LOLBin kinh điển là mshta.exe (MITRE ATT&CK T1218.005, T1059.005) và certutil.exe (T1105, T1140, T1036.003) [3, 4, 5, 14, 15]."
     )
     add_body(
         doc,
-        "Toàn bộ quá trình mô phỏng được thực hiện trong máy ảo Windows 10 cô lập hoàn toàn (Host-only, không kết nối Internet, chỉ sử dụng tệp marker vô hại), thu thập telemetry Sysmon (EID 1, 3, 11, 22) qua 13 kịch bản tự động (Benign, PoC gốc và 4 biến thể né tránh V01–V04) cùng 1 phiên thao tác nền thủ công, tạo thành bộ dữ liệu gồm 664 mẫu sau làm sạch (tương ứng 17 chuỗi CommandLine duy nhất). Hệ thống phát hiện gồm 3 lớp: Lớp 1 dựa trên luật tĩnh tương đương Sigma, Lớp 2 sử dụng mô hình Random Forest áp dụng Group Split theo scenario_id, và Lớp 3 thực hiện tương quan chuỗi/đồ thị đa sự kiện (EID 1/3/11) trong cửa sổ 30 giây."
+        "Toàn bộ quá trình mô phỏng được thực hiện trong máy ảo Windows 10 cô lập hoàn toàn (Host-only, không kết nối Internet, chỉ sử dụng tệp marker vô hại), thu thập 7.322 sự kiện Sysmon duy nhất (EID 1, 3, 11, 22) qua 13 kịch bản tự động (Benign, PoC gốc và 4 biến thể né tránh V01–V04) cùng 1 phiên thao tác nền thủ công, tạo thành bộ dữ liệu gồm 664 mẫu sau làm sạch. Tuy nhiên, do các kịch bản chạy lặp tự động, cỡ mẫu hiệu dụng chỉ gồm 17 chuỗi CommandLine duy nhất. Hệ thống phát hiện gồm 3 lớp: Lớp 1 dựa trên luật tĩnh tương đương Sigma, Lớp 2 sử dụng mô hình Random Forest áp dụng Group Split theo scenario_id, và Lớp 3 thực hiện tương quan chuỗi/đồ thị đa sự kiện (EID 1/3/11) trong cửa sổ 30 giây."
     )
     add_body(
         doc,
-        "Sau khi phân tích lỗi và tinh chỉnh từ v1 sang v2 (giảm False Positive từ 60 về 0 ở Lớp 1 và từ 240 về 0 ở Lớp 3), Lớp 1 và Lớp 3 đạt F1 = 1.000 trên 664 mẫu; Lớp 2 đạt F1 = 1.000 ở seed=42, nhưng khi mở rộng kiểm định khắt khe hơn trên 20 seed (0–19) chỉ có 10/20 seed đạt 1.000 (trung bình F1 = 0.789, thấp nhất 0.250) và với Leave-One-Scenario-Out (14 folds) đạt F1 = 0.833, FPR = 19.7% (bỏ sót P04 và báo nhầm B05). Khi ghép Lớp 2 (LOSO) với Lớp 1 và Lớp 3, Ensemble Đa số (≥ 2/3) khắc phục toàn bộ 60 FP và 60 FN của Lớp 2 (F1 = 1.000, FPR = 0.0%), trong khi Ensemble OR vẫn chịu FPR = 19.7%. Báo cáo đồng thời làm rõ các giới hạn cốt lõi qua Ablation và SHAP như hiện tượng shortcut learning ở Lớp 2 và sự phụ thuộc vào đường dẫn \\markers\\ ở Lớp 3 (bỏ đi Recall giảm còn 0.547)."
+        "Sau khi phân tích lỗi và tinh chỉnh từ v1 sang v2 trên tập 664 mẫu (giảm FP từ 60 về 0 ở Lớp 1 và từ 240 về 0 ở Lớp 3), các đánh giá nghiêm ngặt hơn cho thấy giới hạn tổng quát hóa rõ rệt: Lớp 2 chỉ đạt 10/20 seed hoàn hảo (trung bình F1 = 0.789, thấp nhất 0.250) và với Leave-One-Scenario-Out (14 folds) đạt F1 = 0.833, FPR = 19.7% (bỏ sót P04 và báo nhầm B05 do ảnh hưởng từ cấu trúc script chạy lab runner.ps1). Trên cấu hình LOSO này, biểu quyết Đa số (≥ 2/3) ngăn được 60 FP từ Lớp 2 lan truyền như ở phép OR (FPR = 19.7%), nhưng chưa thể coi là bằng chứng hiệu năng vượt trội của Ensemble do Lớp 1 và Lớp 3 đã được tinh chỉnh trên cùng tập dữ liệu. Báo cáo đồng thời chỉ rõ các giới hạn cốt lõi qua Ablation và SHAP, đặc biệt là shortcut learning ở Lớp 2 và sự phụ thuộc vào đường dẫn \\markers\\ ở Lớp 3 (bỏ đi Recall giảm còn 0.547)."
     )
 
     # =========================================================================
@@ -558,12 +562,25 @@ def build_report():
 
     add_sec(doc, "1.2. Mục tiêu và phạm vi đề tài")
     add_body(doc, "Đồ án D05 (theo hướng Dev Track của học phần NT230) đặt ra 4 mục tiêu cụ thể:", indent=False)
-    add_bullet(doc, "Phân tích cơ chế hoạt động bên dưới Windows/PE của hai LOLBin điển hình: mshta.exe và certutil.exe, gắn với khung MITRE ATT&CK (T1218.005, T1105, T1140) kèm bằng chứng telemetry Sysmon thực tế.", bold_prefix="Mục tiêu 1 — Hiểu cơ chế: ")
+    add_bullet(doc, "Phân tích cơ chế hoạt động bên dưới Windows/PE của hai LOLBin điển hình: mshta.exe và certutil.exe, gắn với khung MITRE ATT&CK (T1218.005, T1059.005, T1105, T1140, T1036.003) kèm bằng chứng telemetry Sysmon thực tế.", bold_prefix="Mục tiêu 1 — Hiểu cơ chế: ")
     add_bullet(doc, "Thiết lập phòng lab máy ảo cô lập an toàn, xây dựng 13 kịch bản thực nghiệm (gồm đối chứng benign, PoC gốc và 4 biến thể né tránh có kiểm soát V01–V04) và thu thập bộ telemetry Sysmon.", bold_prefix="Mục tiêu 2 — Thực nghiệm an toàn: ")
     add_bullet(doc, "Thiết kế, hiện thực và tinh chỉnh hệ thống phát hiện 3 lớp (Rule-based, Random Forest ML, Chain/Graph Correlation) kết hợp Ensemble, có xử lý False Positive thực tế.", bold_prefix="Mục tiêu 3 — Xây dựng detector đa lớp: ")
     add_bullet(doc, "Đánh giá nghiêm ngặt bằng Precision, Recall, F1, FPR, kiểm định 20-seed, Leave-One-Scenario-Out, Ablation Study và SHAP để tự kiểm chứng điểm yếu và phân tích bề mặt bypass.", bold_prefix="Mục tiêu 4 — Đánh giá & tự phản biện: ")
 
-    add_sec(doc, "1.3. Bố cục báo cáo")
+    add_sec(doc, "1.3. Tổng quan các nghiên cứu liên quan (Related Work)")
+    add_body(
+        doc,
+        "Bài toán phát hiện hành vi lạm dụng LOLBins đã được tiếp cận theo ba hướng chính trong các công trình nghiên cứu và hệ thống phòng thủ hiện đại:"
+    )
+    add_bullet(doc, "Barr-Smith et al. (IEEE S&P 2021, công trình Survivalism) [12] tiến hành khảo sát quy mô lớn trên hàng trăm nghìn mẫu mã độc Windows thực tế, chứng minh các tiện ích hệ thống như cmd.exe, powershell.exe, mshta.exe và certutil.exe xuất hiện phổ biến trong các chiến dịch thực chiến và lý giải vì sao cơ chế quét chữ ký tệp truyền thống không thể ngăn chặn triệt để.", bold_prefix="Khảo sát thực nghiệm quy mô lớn: ")
+    add_bullet(doc, "Ongun et al. (RAID 2021, hệ thống LOLAL) [13] đề xuất kết hợp biểu diễn ngữ nghĩa chuỗi lệnh (word embeddings) với học chủ động (Active Learning) trên dữ liệu dòng lệnh doanh nghiệp, giúp giảm chi phí gán nhãn thủ công và nâng cao khả năng phát hiện các biến thể tham số mới chưa gặp.", bold_prefix="Học máy trên chuỗi dòng lệnh: ")
+    add_bullet(doc, "Các kho luật mở như SigmaHQ [10] và danh mục LOLBAS [2] tập trung chuẩn hóa luật tĩnh trên Sysmon/EDR, trong khi nhiều giải pháp EDR hiện đại mở rộng sang đồ thị nguồn gốc tiến trình (Provenance Graph) để phát hiện chuỗi tấn công đa tầng.", bold_prefix="Luật chuẩn hóa và đồ thị hành vi: ")
+    add_body(
+        doc,
+        "So với các công trình quy mô doanh nghiệp trên, đồ án D05 lựa chọn cách tiếp cận thực hành tinh gọn phù hợp phạm vi môn học: kết hợp cả ba hướng (luật tương đương Sigma, Random Forest giải thích được bằng SHAP, và tương quan chuỗi/đồ thị nhẹ trong cửa sổ 30 giây), đồng thời tập trung kiểm chứng trực tiếp các giới hạn về cỡ mẫu, nhiễu script lab và bề mặt né tránh."
+    )
+
+    add_sec(doc, "1.4. Bố cục báo cáo")
     add_body(
         doc,
         "Phần còn lại của báo cáo gồm 5 chương và 1 phụ lục: Chương 2 trình bày cơ sở lý thuyết về LOLBins, PE metadata, Sysmon và học máy giải thích được; Chương 3 mô tả kiến trúc lab cô lập, quy trình an toàn, bộ dữ liệu 664 mẫu sau làm sạch và phân tích log Sysmon thực tế; Chương 4 đi sâu vào thiết kế 3 lớp phát hiện và Ensemble; Chương 5 phân tích quá trình sửa lỗi v1→v2, kết quả đánh giá (bao gồm 20-seed và LOSO), Ablation và SHAP; Chương 6 thảo luận giới hạn, bề mặt né tránh và hướng phát triển; Phụ lục A cung cấp quy tắc Sigma YAML hợp lệ tương đương Lớp 1."
@@ -585,10 +602,10 @@ def build_report():
     add_bullet(doc, "Giải mã payload Base64 (MITRE T1140) và ghi xuống thư mục mà tài khoản người dùng thường có quyền ghi (user-writable như C:\\Users\\Public, %TEMP%) — phát sinh Sysmon EID 11.", bold_prefix="Giai đoạn 4 — Deobfuscation & Staging: ")
     add_bullet(doc, "Chạy payload chính để thiết lập bền vững (persistence), đọc bộ nhớ LSASS đánh cắp thông tin đăng nhập hoặc trích xuất dữ liệu ra ngoài (exfiltration). Trong đồ án này, hệ thống chủ động dừng trước giai đoạn 5 để tuân thủ an toàn phòng lab.", bold_prefix="Giai đoạn 5 — Post-Exploitation: ")
 
-    add_sec(doc, "2.2. Cơ chế hoạt động của mshta.exe (MITRE T1218.005)")
+    add_sec(doc, "2.2. Cơ chế hoạt động của mshta.exe (MITRE T1218.005 & T1059.005)")
     add_body(
         doc,
-        "Theo tài liệu kỹ thuật Microsoft và MITRE ATT&CK [3], mshta.exe (Microsoft HTML Application Host) là công cụ hệ thống cho phép chạy các tệp ứng dụng HTML (.hta). Về mặt lý thuyết kiến trúc Windows, khi thực thi, mshta.exe nạp thư viện mshtml.dll (nhân Trident) để phân tích nội dung HTML và gọi COM Active Scripting engine (vbscript.dll hoặc jscript.dll qua giao diện IActiveScript) để chạy trực tiếp mã VBScript/JScript bên trong với đầy đủ đặc quyền của tiến trình hiện tại, không bị ràng buộc bởi sandbox trình duyệt."
+        "Theo tài liệu kỹ thuật Microsoft và MITRE ATT&CK [3, 15], mshta.exe (Microsoft HTML Application Host) là công cụ hệ thống cho phép chạy các tệp ứng dụng HTML (.hta). Về mặt lý thuyết kiến trúc Windows, khi thực thi, mshta.exe nạp thư viện mshtml.dll (nhân Trident) để phân tích nội dung HTML và gọi COM Active Scripting engine (vbscript.dll hoặc jscript.dll qua giao diện IActiveScript) để chạy trực tiếp mã VBScript (MITRE T1059.005 — Command and Scripting Interpreter: Visual Basic) hoặc JScript bên trong với đầy đủ đặc quyền của tiến trình hiện tại, không bị ràng buộc bởi sandbox trình duyệt."
     )
     add_body(
         doc,
@@ -603,10 +620,10 @@ def build_report():
     add_bullet(doc, "Cờ -urlcache -split -f <URL> <file_đích> gọi xuống thư viện Windows CryptoAPI (cryptnet.dll / CryptRetrieveObjectByUrl theo tài liệu Windows). Cờ -f (force) yêu cầu bỏ qua cache cũ và ép ghi đè, cờ -split tách đối tượng tải về thành tệp riêng. Trong thực nghiệm, một lệnh certutil -urlcache -split -f thường phát sinh 2 kết nối TCP/HTTP GET và đồng thời tạo cả tệp đích lẫn bản đệm trong thư mục INetCache.", bold_prefix="Tải tài nguyên từ xa (T1105): ")
     add_bullet(doc, "Cờ -decode <file_b64> <file_đích> giải mã chuỗi Base64 thành tệp nhị phân hoặc script gốc, giúp kẻ tấn công ngụy trang payload dưới dạng văn bản thuần khi truyền qua mạng.", bold_prefix="Giải mã dữ liệu (T1140): ")
 
-    add_sec(doc, "2.4. Cấu trúc PE Metadata (OriginalFileName) và chống đổi tên binary")
+    add_sec(doc, "2.4. Cấu trúc PE Metadata (OriginalFileName) và kỹ thuật đổi tên (MITRE T1036.003)")
     add_body(
         doc,
-        "Mọi tệp thực thi trên Windows đều tuân theo định dạng PE (Portable Executable) [6]. Trong section .rsrc (Resource Section) của tệp PE có cấu trúc Version Info lưu thông tin biên dịch gốc của nhà sản xuất như CompanyName, FileDescription và OriginalFileName (ví dụ CertUtil.exe, MSHTA.EXE). Khi kẻ tấn công sao chép và đổi tên tệp trên hệ thống tệp NTFS (vd certutil.exe → C:\\Users\\Public\\cu.exe), chỉ tên hiển thị (Image) thay đổi, còn dữ liệu trong .rsrc giữ nguyên."
+        "Mọi tệp thực thi trên Windows đều tuân theo định dạng PE (Portable Executable) [6]. Trong section .rsrc (Resource Section) của tệp PE có cấu trúc VS_VERSION_INFO (bảng StringFileInfo) lưu thông tin biên dịch gốc của nhà sản xuất như CompanyName, FileDescription và OriginalFileName (ví dụ CertUtil.exe, MSHTA.EXE). Khi kẻ tấn công thực hiện kỹ thuật Masquerading: Rename Legitimate Utilities (MITRE ATT&CK T1036.003 [14]) — sao chép và đổi tên tệp trên hệ thống tệp NTFS (vd certutil.exe → C:\\Users\\Public\\cu.exe ở V02, hoặc cmd.exe → C:\\Users\\Public\\winword.exe ở V03) — chỉ tên đường dẫn (Image) thay đổi, còn dữ liệu trong .rsrc giữ nguyên và được Sysmon tự động trích xuất vào trường OriginalFileName của EID 1. (Lưu ý: đồ án xác minh thuộc tính này thông qua trường OriginalFileName do Sysmon trích xuất từ PE header khi tạo tiến trình, chưa chạy thêm công cụ phân tích cấu trúc PE độc lập như PE-bear hay Sigcheck trong buổi thu thập.)"
     )
     add_note_box(doc, "Chú thích kỹ thuật về toàn vẹn chữ ký số:", "Kẻ tấn công có thể dùng công cụ chỉnh sửa tài nguyên PE để patch lại trường OriginalFileName trong .rsrc. Tuy nhiên, hành động này sẽ làm thay đổi mã băm tệp và lập tức vô hiệu hóa chữ ký số Authenticode của Microsoft. Vì vậy, ngoài thực tế cần kết hợp OriginalFileName với kiểm tra trạng thái chữ ký số.")
 
@@ -724,12 +741,19 @@ def build_report():
         col_widths_cm=[1.7, 3.8, 5.7, 4.8],
     )
     add_figure(doc, IMG_P01, "Hình 3.2: Mô hình luồng thực thi kịch bản đơn tầng P01 (EID 1 và EID 11).", width_cm=12.5)
-    add_figure(doc, IMG_V04, "Hình 3.3: Mô hình luồng lý thuyết chuỗi 2 tầng V04 (thực nghiệm ghi nhận EID 1 hai tầng và EID 11; EID 3 không xuất hiện trong cửa sổ 30s).", width_cm=14.0)
+    add_figure(doc, IMG_V04, "Hình 3.3: Mô hình luồng chuỗi 2 tầng V04 (phân biệt thực nghiệm EID 1/11 và EID 3 không ghi nhận trong cửa sổ 30s).", width_cm=14.0)
 
-    add_subsec(doc, "Trích đoạn bằng chứng Telemetry Sysmon thực tế từ D05_data/")
+    add_subsec(doc, "Bằng chứng ảnh chụp và trích đoạn Telemetry Sysmon thực tế")
     add_body(
         doc,
-        "Các trích đoạn dưới đây được rút trực tiếp từ tệp sysmon_batch*.jsonl thu được trong lab nhằm chứng minh chi tiết chuỗi tiến trình, PE metadata và tệp tin sinh ra ở P02, P03, V02 và V04:"
+        "Hình 3.4 và Hình 3.5 ghi lại trực tiếp màn hình thực nghiệm trong phiên chạy kiểm chứng trên máy ảo Windows 10 và máy chủ HTTP trên máy Host: quá trình sao chép đổi tên certutil.exe → cu.exe (T1036.003), tải tệp marker qua HTTP (T1105), Event Viewer hiển thị chuỗi sự kiện Sysmon EID 1/3/11 và log phía HTTP Server ghi nhận truy vấn GET /admin_tool.hta và 2 lần GET /marker.txt từ địa chỉ IP máy ảo 192.168.153.162."
+    )
+    add_figure(doc, IMG_LAB_VM, "Hình 3.4: Ảnh chụp thực nghiệm trên máy ảo Windows 10 (PowerShell thực thi biến thể V02/cu.exe và Sysmon Event Viewer ghi nhận EID 1, 3, 5, 11).", width_cm=14.5)
+    add_figure(doc, IMG_LAB_HTTP, "Hình 3.5: Ảnh chụp nhật ký HTTP Server trên máy host (192.168.153.1:8000) ghi nhận GET /admin_tool.hta và 2 lần GET /marker.txt từ máy ảo.", width_cm=14.0)
+
+    add_body(
+        doc,
+        "Các trích đoạn dưới đây được rút trực tiếp từ tệp sysmon_batch*.jsonl thu được trong lab nhằm bổ sung chi tiết chuỗi tiến trình, PE metadata và tệp tin sinh ra ở P02, P03, V02 và V04:"
     )
     add_code_block(
         doc,
@@ -775,7 +799,7 @@ def build_report():
     add_sec(doc, "3.5. Quy trình thu thập và sự cố Windows Defender")
     add_body(
         doc,
-        "Dữ liệu được thu qua 3 đợt chính (batch1–batch3; mỗi đợt 20 vòng, revert về S2 giữa các đợt) và 1 phiên nền. Sau khi gộp 16.062 dòng log JSONL thô, bước khử trùng lặp theo bộ ba (EventId, ProcessGuid, Time) loại bỏ 8.740 bản ghi trùng (do batch3 bị lẫn log từ batch2), giữ lại 7.322 sự kiện duy nhất (2.427 EID 1, 492 EID 3, 1.605 EID 11)."
+        "Dữ liệu được thu qua 3 đợt chính (batch1–batch3; mỗi đợt 20 vòng, revert về S2 giữa các đợt) và 1 phiên nền. Sau khi gộp 16.062 dòng log JSONL thô, bước khử trùng lặp theo bộ ba (EventId, ProcessGuid, Time) loại bỏ 8.740 bản ghi trùng (do batch3 bị lẫn log từ batch2), giữ lại đúng 7.322 sự kiện duy nhất gồm: 2.427 EID 1 (ProcessCreate), 492 EID 3 (NetworkConnect), 1.605 EID 11 (FileCreate) và 2.798 EID 22 (DNSQuery) — tổng 2.427 + 492 + 1.605 + 2.798 = 7.322. Toàn bộ 2.798 sự kiện EID 22 phát sinh chủ yếu từ các truy vấn DNS nền của dịch vụ Windows trong máy ảo và chưa đưa vào 18 đặc trưng tĩnh vì các kịch bản lab gọi thẳng IP nội bộ 192.168.153.1:8000 không cần phân giải tên miền."
     )
     add_note_box(
         doc,
@@ -897,7 +921,7 @@ def build_report():
     )
     add_body(
         doc,
-        "Hai phát hiện quan trọng rút ra từ Bảng 5.2: Thứ nhất, kết quả F1 = 1.000 ở seed=42 của Lớp 2 mang yếu tố thuận lợi của lần chia dữ liệu. Khi kiểm định chặt bằng 20 seed (mean F1 = 0.789, min = 0.250) và Leave-One-Scenario-Out (F1 = 0.833, FPR = 19.7%), Random Forest bỏ sót toàn bộ 60/60 mẫu P04 (do cả tập chỉ có duy nhất P04 dùng -decode, nên khi giấu P04 thì tập train không hề có mẫu -decode nào) và báo nhầm toàn bộ 60/60 mẫu B05 (do B05 gọi qua cmd.exe giống P01/V01). Thứ hai, chính trong kịch bản LOSO này, giá trị của Ensemble Đa số (≥ 2/3) được chứng minh định lượng rõ ràng: Ensemble OR sửa được 60 FN của P04 nhưng vẫn gánh đủ 60 FP B05 (FPR = 19.7%), trong khi Ensemble Đa số khắc phục sạch cả 60 FP lẫn 60 FN nhờ sự đồng thuận của Lớp 1 và Lớp 3."
+        "Hai phát hiện quan trọng cần diễn giải thận trọng từ Bảng 5.2: Thứ nhất, do 664 mẫu chỉ gồm 17 chuỗi CommandLine lặp lại, chỉ số F1 = 1.000 trên seed=42 không phản ánh năng lực tổng quát hóa thực tế. Khi kiểm định chặt bằng 20 seed (trung bình F1 = 0.789, thấp nhất 0.250) và Leave-One-Scenario-Out (F1 = 0.833, FPR = 19.7%), Random Forest bỏ sót toàn bộ 60/60 mẫu P04 (do chỉ duy nhất P04 dùng -decode nên khi tách P04 ra test, tập train không có mẫu -decode nào) và báo nhầm toàn bộ 60/60 mẫu B05. Thứ hai, đối với phép thử Ensemble trên cấu hình LOSO, vì Lớp 1 v2 và Lớp 3 v2 vốn đều đạt 100% (và đã được tinh chỉnh trên chính tập 664 mẫu này), biểu quyết Đa số (≥ 2/3) về mặt toán học chắc chắn cho kết quả 100% bất kể Lớp 2 dự đoán thế nào. Do đó, dòng Ensemble Đa số trong Bảng 5.2 không có giá trị chứng minh rằng kết hợp 3 lớp tốt hơn các lớp độc lập, mà chỉ minh họa một tính chất kiến trúc hẹp: khả năng chặn lan truyền báo động giả đơn lẻ so với phép OR (phép OR thừa hưởng nguyên 60 FP từ Lớp 2, đẩy FPR lên 19.7%)."
     )
 
     add_sec(doc, "5.4. Kết quả Ablation Study đầy đủ trên 3 lớp")
@@ -935,7 +959,11 @@ def build_report():
     add_figure(doc, IMG_SHAP, "Hình 5.1: Biểu đồ cột ngang SHAP xếp hạng mức ảnh hưởng trung bình của các đặc trưng (Lớp 2).", width_cm=13.5)
     add_body(
         doc,
-        "Kết hợp SHAP và Ablation làm rõ hai góc nhìn khác nhau: SHAP đo đóng góp biên trên mô hình đầy đủ (cmdline_has_url, cmdline_length, parent_cmdline_length và cmdline_target_in_userwritable có ảnh hưởng cao nhất), trong khi Ablation đo tác động khi rút bỏ hẳn một nhóm đặc trưng (nhóm URL có đặc trưng thay thế nên điểm không giảm, còn nhóm độ dài lệnh không có đặc trưng thay thế cho P01). Cụ thể trên P01, giá trị SHAP trung bình của parent_cmdline_length (+0.205) và cmdline_length (+0.114) là hai yếu tố chi phối — xác nhận hiện tượng shortcut learning do P01 không có URL, không đổi tên và bộ đặc trưng hiện chưa có cột kiểm tra tham số .hta nằm trong Program Files."
+        "Kết hợp SHAP và Ablation làm rõ hai góc nhìn khác nhau: SHAP đo đóng góp biên trên mô hình đầy đủ (cmdline_has_url, cmdline_length, parent_cmdline_length và cmdline_target_in_userwritable có ảnh hưởng cao nhất), trong khi Ablation đo tác động khi rút bỏ hẳn một nhóm đặc trưng (nhóm URL có đặc trưng thay thế nên điểm không giảm, còn nhóm độ dài lệnh không có đặc trưng thay thế cho P01). Cụ thể trên P01, giá trị SHAP trung bình của parent_cmdline_length (+0.205) và cmdline_length (+0.114) là hai yếu tố chi phối."
+    )
+    add_body(
+        doc,
+        "Phân tích sâu trường ParentCommandLine trong log Sysmon còn phơi bày một nguồn nhiễu quan trọng từ chính script chạy lab (runner.ps1): tất cả các kịch bản gọi trực tiếp từ cửa sổ PowerShell chạy runner.ps1 (B01–B04, BG, P02–P04, V02) đều có cùng độ dài cố định parent_cmdline_length = 60 (\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" ), trong khi các kịch bản bọc qua cmd /c hoặc powershell -NoProfile -c (P01 = 77, V01 = 81, V04 = 79, V03 = 125) đều dài hơn rõ rệt. Vì B05 (parent_cmdline_length = 87) là kịch bản benign duy nhất bị bọc qua cmd /c, mô hình Random Forest đã học nhầm dấu vết cấu trúc harness chạy lab này thành tín hiệu phân biệt độc hại — giải thích trực tiếp cả thứ hạng top 3 của parent_cmdline_length trên biểu đồ SHAP lẫn việc LOSO báo nhầm toàn bộ 60/60 mẫu B05."
     )
 
     add_sec(doc, "5.6. Kiểm thử trực tiếp và phạm vi tái lập")
@@ -975,7 +1003,7 @@ def build_report():
     add_sec(doc, "6.4. Kết luận và hướng phát triển")
     add_body(
         doc,
-        "Đồ án D05 đã hoàn thành quy trình từ dựng lab cô lập an toàn, thu thập telemetry Sysmon, xây dựng và tinh chỉnh hệ thống phát hiện LOLBins 3 lớp đến kiểm chứng nghiêm ngặt bằng 20-seed, Leave-One-Scenario-Out, Ablation Study và SHAP. Trong giai đoạn phát triển tiếp theo, hệ thống cần được cải tiến theo 4 hướng: (1) bổ sung đặc trưng ngữ nghĩa (cmdline_target_in_programfiles, entropy, mixed-case) và loại bỏ sự lệ thuộc vào đường dẫn \\markers\\; (2) công khai đầy đủ script lab (runner.ps1, sysmonconfig.xml, .hta) kèm cảnh báo an toàn và chạy đo thực nghiệm các biến thể bypass (-verifyctl, /decode, mshta inline) có đối chiếu HTTP access log; (3) mở rộng sang rundll32.exe, regsvr32.exe, bitsadmin.exe kèm Sysmon EID 7 (ImageLoad) và EID 22 (DNS); và (4) kết hợp AMSI/WDAC/ASR để tiến tới khả năng ngăn chặn chủ động (Prevention)."
+        "Đồ án D05 đã hoàn thành quy trình từ dựng lab cô lập an toàn, thu thập 7.322 sự kiện Sysmon, xây dựng và tinh chỉnh hệ thống phát hiện LOLBins 3 lớp đến tự phản biện định lượng bằng 20-seed (mean F1 = 0.789), Leave-One-Scenario-Out (F1 = 0.833, FPR = 19.7%), Ablation Study (phát hiện lệ thuộc \\markers\\ với Recall giảm còn 0.547) và SHAP (phát hiện nhiễu độ dài tiến trình cha từ script runner.ps1). Trong giai đoạn phát triển tiếp theo, hệ thống cần được cải tiến theo 4 hướng: (1) bổ sung đặc trưng ngữ nghĩa độc lập với harness chạy lab (cmdline_target_in_programfiles, entropy, mixed-case) và loại bỏ sự lệ thuộc vào đường dẫn \\markers\\; (2) công khai đầy đủ script lab (runner.ps1, sysmonconfig.xml, .hta) kèm cảnh báo an toàn và chạy đo thực nghiệm các biến thể bypass (-verifyctl, /decode, mshta inline) có đối chiếu HTTP access log; (3) mở rộng sang rundll32.exe, regsvr32.exe, bitsadmin.exe kèm Sysmon EID 7 (ImageLoad), công cụ phân tích PE và EID 22 (DNS); và (4) kết hợp AMSI/WDAC/ASR để tiến tới khả năng ngăn chặn chủ động (Prevention)."
     )
 
     # =========================================================================
@@ -1000,6 +1028,10 @@ def build_report():
         "[9] S. M. Lundberg and S.-I. Lee, \"A Unified Approach to Interpreting Model Predictions (SHAP),\" Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017.",
         "[10] SigmaHQ, \"Sigma — Generic Signature Format for SIEM Systems,\" https://github.com/SigmaHQ/sigma, truy cập 12/2026.",
         "[11] F. Pedregosa et al., \"Scikit-learn: Machine Learning in Python,\" Journal of Machine Learning Research (JMLR), vol. 12, pp. 2825–2830, 2011.",
+        "[12] F. Barr-Smith, X. Ugarte-Pedrero, M. Graziano, R. Spolaor, and I. Martinovic, \"Survivalism: Systematic Analysis of Windows Malware Living-Off-The-Land,\" Proc. IEEE Symposium on Security and Privacy (S&P), pp. 1557–1574, 2021.",
+        "[13] T. Ongun, J. W. Stokes, J. B. Or, K. Tian, F. Tajaddodianfar, J. Neil, C. Seifert, A. Oprea, and J. C. Platt, \"Living-Off-The-Land Command Detection Using Active Learning,\" Proc. International Symposium on Research in Attacks, Intrusions and Defenses (RAID), pp. 442–455, 2021.",
+        "[14] MITRE ATT&CK, \"Masquerading: Rename Legitimate Utilities (T1036.003),\" https://attack.mitre.org/techniques/T1036/003/, truy cập 12/2026.",
+        "[15] MITRE ATT&CK, \"Command and Scripting Interpreter: Visual Basic (T1059.005),\" https://attack.mitre.org/techniques/T1059/005/, truy cập 12/2026.",
     ]
     for ref in refs:
         p = doc.add_paragraph()
@@ -1031,7 +1063,7 @@ def build_report():
         doc,
         "Phụ lục A.1: Sigma Rule cho certutil.exe (urlcache, đổi tên, parent bất thường, decode user-writable)",
         "title: Suspicious CertUtil Abuse (D05 Layer 1)\n"
-        "id: d05-certutil-lolbins-detection-001\n"
+        "id: e4b7c29a-5f13-4d8a-9c21-8b6e0d3a1f01\n"
         "status: experimental\n"
         "logsource:\n"
         "    category: process_creation\n"
@@ -1069,13 +1101,14 @@ def build_report():
         "    - attack.command_and_control\n"
         "    - attack.t1105\n"
         "    - attack.defense_evasion\n"
-        "    - attack.t1140"
+        "    - attack.t1140\n"
+        "    - attack.t1036.003"
     )
     add_code_block(
         doc,
         "Phụ lục A.2: Sigma Rule cho mshta.exe (URL từ xa, ngoài Program Files, kiểu chữ hoa-thường hỗn hợp)",
         "title: Suspicious Mshta Abuse (D05 Layer 1)\n"
-        "id: d05-mshta-lolbins-detection-002\n"
+        "id: f9a2d84c-7e31-4b65-a109-3c5d8e2f4b02\n"
         "status: experimental\n"
         "logsource:\n"
         "    category: process_creation\n"
@@ -1104,7 +1137,14 @@ def build_report():
         "level: high\n"
         "tags:\n"
         "    - attack.defense_evasion\n"
-        "    - attack.t1218.005"
+        "    - attack.t1218.005\n"
+        "    - attack.execution\n"
+        "    - attack.t1059.005"
+    )
+    add_note_box(
+        doc,
+        "Lưu ý về phạm vi cond_userwritable:",
+        "Chuỗi '\\\\Users\\\\' được giữ nguyên để khớp chính xác logic hiện tại trong scripts/detector_rule.py. Trên môi trường doanh nghiệp thật, mẫu này quá rộng (bao trùm cả các tệp hồ sơ người dùng hợp pháp) và nên thu hẹp về các thư mục ghi tự do phổ biến như \\\\Users\\\\Public\\\\, \\\\AppData\\\\Local\\\\Temp\\\\ hoặc \\\\ProgramData\\\\."
     )
 
     try:
