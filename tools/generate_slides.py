@@ -292,12 +292,12 @@ def build_presentation():
              "Phát hiện lạm dụng LOLBins\n(mshta.exe & certutil.exe)",
              size=40, bold=True, color=NAVY)
     add_text(s1, 3.9, 3.85, 8.6, 0.85,
-             "Hệ thống phát hiện hành vi 3 lớp (Rule + ML + Chain/Graph)\ndựa trên Sysmon Telemetry — MITRE ATT&CK T1218, T1105, T1140",
-             size=16.5, color=TEXT_MUTED)
+             "Hệ thống phát hiện hành vi 3 lớp (Rule + ML + Chain/Graph)\ndựa trên Sysmon Telemetry — MITRE T1218.005, T1059.005, T1105, T1140, T1036.003",
+             size=15.5, color=TEXT_MUTED)
     add_rect(s1, 3.9, 4.95, 8.4, 0.03, fill=BLUE)
     # Presenter / School info
-    add_text(s1, 3.9, 5.2, 8.6, 0.45,
-             "Nhóm thực hiện: ‹Họ tên sinh viên / MSSV›   |   GVHD: ‹Học vị, Họ tên GVHD›",
+    add_text(s1, 3.9, 5.2, 8.8, 0.45,
+             "Nhóm G14 (Cá nhân): Diệc Chí Tường — 24521953   |   GVHD: TS. Phan Thế Duy",
              size=13.5, bold=True, color=NAVY)
     add_text(s1, 3.9, 5.7, 8.6, 0.4,
              "Trường Đại học Công nghệ Thông tin — ĐHQG-HCM   |   HK5 — 2026",
@@ -345,23 +345,23 @@ def build_presentation():
     # Two LOLBin cards
     add_card(
         s4, 0.65, 2.55, 5.8, 2.45,
-        "mshta.exe  (MITRE T1218.005)",
+        "mshta.exe  (MITRE T1218.005 / T1059.005)",
         items=[
             ("Chức năng gốc:", "Thực thi ứng dụng HTML (.hta) nội bộ."),
-            ("Cách bị lạm dụng:", "Chạy VBScript/JScript độc hại từ file cục bộ hoặc tải trực tiếp qua URL từ xa."),
+            ("Cách bị lạm dụng:", "Chạy VBScript (T1059.005) từ file cục bộ hoặc tải trực tiếp qua URL từ xa."),
             ("Điểm khó:", "Là file ký số của Microsoft trong System32."),
         ],
-        fill=WHITE, border=BLUE_BORDER, accent_bar=BLUE, title_size=16, body_size=13
+        fill=WHITE, border=BLUE_BORDER, accent_bar=BLUE, title_size=15.5, body_size=13
     )
     add_card(
         s4, 6.88, 2.55, 5.8, 2.45,
-        "certutil.exe  (MITRE T1105 / T1140)",
+        "certutil.exe  (T1105 / T1140 / T1036.003)",
         items=[
             ("Chức năng gốc:", "Quản lý chứng chỉ số, băm file (-hashfile)."),
-            ("Cách bị lạm dụng:", "Tải payload (-urlcache) và giải mã Base64 (-decode) xuống thư mục user-writable."),
+            ("Cách bị lạm dụng:", "Tải payload (-urlcache), giải mã (-decode), đổi tên binary (T1036.003)."),
             ("Điểm khó:", "Cùng 1 binary nhưng hành vi tốt/xấu chỉ khác ở ngữ cảnh."),
         ],
-        fill=WHITE, border=ORANGE_BORDER, accent_bar=ORANGE, title_size=16, body_size=13
+        fill=WHITE, border=ORANGE_BORDER, accent_bar=ORANGE, title_size=15.5, body_size=13
     )
     # Bottom 3 goal pills
     goals = [
@@ -424,8 +424,8 @@ def build_presentation():
         ("1. Lab & Sysmon", "VM Windows 10\n13 kịch bản + BG\nEID 1, 3, 11, 22", BLUE_SOFT, BLUE_BORDER, NAVY),
         ("2. Tiền xử lý", "Khử trùng lặp\nLọc OriginalFileName\nTrích 18 đặc trưng", BLUE_SOFT, BLUE_BORDER, NAVY),
         ("3. Detector 3 lớp\n(Trọng tâm)", "Rule + RandomForest\n+ Chain/Graph 30s", ORANGE, ORANGE, WHITE),
-        ("4. Ensemble", "Bỏ phiếu OR (≥1/3)\n& Đa số (≥2/3)\nTest held-out 144", BLUE_SOFT, BLUE_BORDER, NAVY),
-        ("5. Kiểm chứng", "Error Analysis v1→v2\nAblation Study\nSHAP Explain", GREEN_SOFT, GREEN, GREEN),
+        ("4. Ensemble", "Bỏ phiếu OR (≥1/3)\n& Đa số (≥2/3)\n20-seed & LOSO", BLUE_SOFT, BLUE_BORDER, NAVY),
+        ("5. Kiểm chứng", "Error Analysis v1→v2\nAblation (\\markers\\)\nSHAP & demo_live", GREEN_SOFT, GREEN, GREEN),
     ]
     bx = 0.55
     bw = 2.12
@@ -446,8 +446,8 @@ def build_presentation():
              size=13.5, color=TEXT_DARK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
 
     add_text(s5, 0.65, 6.1, 12.03, 0.55,
-             "Toàn bộ pipeline tự động hóa bằng 7 script Python: parse_label.py → detector_rule.py / train.py / correlate.py → evaluate.py → ablation.py / shap_explain.py",
-             size=12, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
+             "Pipeline tự động hóa bằng 9 script Python (scripts/): parse_label → detector_rule / train / correlate → evaluate / eval_robustness → ablation / shap_explain / demo_live",
+             size=11.5, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
 
     # =========================================================================
     # SLIDE 6: SECTION 02
@@ -465,7 +465,7 @@ def build_presentation():
 
     safety_cards = [
         ("Mạng cô lập (Host-only)", "VM Windows 10 chạy mạng Host-only (không Internet, không Default Gateway); HTTP server nội bộ trên máy host.", BLUE),
-        ("Sysmon Telemetry đầy đủ", "Ghi toàn bộ EID 1 (ProcessCreate), EID 3 (Network), EID 11 (FileCreate), EID 22 (DNS) không lọc để có nền benign.", NAVY_MID),
+        ("Sysmon Telemetry (7.322 sự kiện)", "sysmonconfig.xml: ghi toàn bộ EID 1 (2.427), EID 3 (492), EID 22 (2.798 nền); lọc EID 11 (1.605) theo \\Users\\, \\Temp\\, D05_Lab.", NAVY_MID),
         ("Payload Marker vô hại", "File .hta chỉ chạy VBScript ghi 1 dòng text vào mshta_marker.txt; không exfiltration, không persistence.", GREEN),
         ("Snapshot & Rollback", "3 mốc S0_CLEAN_BASE → S1_LOGGING_READY → S2_SCRIPTS_READY; revert sạch giữa mỗi đợt thu dữ liệu.", ORANGE),
     ]
@@ -477,8 +477,8 @@ def build_presentation():
     # SLIDE 8: THIẾT KẾ 13 KỊCH BẢN & TẬP DỮ LIỆU (664 MẪU)
     # =========================================================================
     s8 = prs.slides.add_slide(blank)
-    add_content_chrome(s8, "Tập dữ liệu: 13 kịch bản + nền BG (664 mẫu sạch)",
-                       "Tổng hợp từ log Sysmon sau khi khử trùng lặp và lọc theo OriginalFileName", 9)
+    add_content_chrome(s8, "Tập dữ liệu: 13 kịch bản + nền BG (664 mẫu sau làm sạch)",
+                       "Tổng hợp từ 7.322 sự kiện Sysmon — lưu ý cỡ mẫu hiệu dụng gồm 17 chuỗi CommandLine duy nhất", 9)
 
     # 3 KPI cards
     kpis = [
@@ -512,8 +512,8 @@ def build_presentation():
              "Phát hiện thực tế quan trọng: Windows Defender tự chặn P03 / V02 / V03",
              size=14, bold=True, color=ORANGE)
     add_text(s8, 0.88, 6.02, 11.6, 0.64,
-             "Cả 3 kịch bản dùng certutil -urlcache bị Defender chặn và xoá (Trojan:Win32/Ceprolad.A) trước khi Sysmon kịp ghi ProcessCreate → Phải tắt Real-time/Behavior Monitoring trong lab cô lập để thu bổ sung.",
-             size=12.5, color=TEXT_DARK)
+             "Ghi nhận log Defender trực tiếp trên V03 (Trojan:Win32/Ceprolad.A) và suy luận tương tự cho P03, V02 (cùng cờ -urlcache, vắng mặt trước EID 1) → Tắt tạm Real-time/Behavior Monitoring trong VM cô lập để thu batch4.",
+             size=12.2, color=TEXT_DARK)
 
     # =========================================================================
     # SLIDE 9: KỸ THUẬT NÉ TRÁNH (V01–V04) & SƠ ĐỒ LUỒNG P01 vs V04 (Native Vector)
@@ -524,9 +524,9 @@ def build_presentation():
 
     variants = [
         ("V01 — Obfuscation", "MsHtA.eXe (case lạ)\n→ Bắt qua path & case", BLUE),
-        ("V02 — Rename Binary", "certutil → cu.exe\n→ OriginalFileName giữ nguyên", ORANGE),
-        ("V03 — Fake Parent", "cmd → winword.exe\n→ Bắt qua parent lạ + mạng/file", RED),
-        ("V04 — Multi-stage", "cmd → ps → mshta + URL\n→ Cần truy vết tổ tiên (Lớp 3)", GREEN),
+        ("V02 — Rename (T1036.003)", "certutil → cu.exe\n→ OriginalFileName giữ nguyên", ORANGE),
+        ("V03 — Fake Parent", "cmd → winword.exe\n→ Parent lạ + EID 11 (0/20 EID 3)", RED),
+        ("V04 — Multi-stage", "cmd → ps → mshta + URL\n→ Tổ tiên + EID 11 (0/60 EID 3)", GREEN),
     ]
     for i, (vt, vd, vc) in enumerate(variants):
         vx = 0.65 + i * 3.06
@@ -568,17 +568,17 @@ def build_presentation():
     # Sysmon EID pills on top-right of Lane 2
     add_rect(s9, 6.72, 4.94, 1.85, 0.3, fill=BLUE_SOFT, border=BLUE_BORDER, rounded=True)
     add_text(s9, 6.72, 4.95, 1.85, 0.28, "EID 1 (2 tầng)", size=10.5, bold=True, color=BLUE, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-    add_rect(s9, 8.68, 4.94, 1.95, 0.3, fill=ORANGE_SOFT, border=ORANGE_BORDER, rounded=True)
-    add_text(s9, 8.68, 4.95, 1.95, 0.28, "EID 3 (Network)", size=10.5, bold=True, color=ORANGE, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(s9, 8.68, 4.94, 1.95, 0.3, fill=GRAY_SOFT, border=GRAY_LINE, rounded=True)
+    add_text(s9, 8.68, 4.95, 1.95, 0.28, "EID 3: 0/60 thực nghiệm", size=10.0, bold=True, color=TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_rect(s9, 10.74, 4.94, 1.72, 0.3, fill=GREEN_SOFT, border=GREEN_BORDER, rounded=True)
-    add_text(s9, 10.74, 4.95, 1.72, 0.28, "EID 11 (File)", size=10.5, bold=True, color=GREEN, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_text(s9, 10.74, 4.95, 1.72, 0.28, "EID 11 (59/60)", size=10.5, bold=True, color=GREEN, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
 
     v04_steps = [
         ("1. cmd.exe", "Grandparent\npowershell -c \"mshta...\"", BLUE_SOFT, BLUE_BORDER, NAVY),
         ("2. powershell.exe", "Parent (EID 1)\nSpawn mshta kèm URL", BLUE_SOFT, BLUE_BORDER, NAVY),
-        ("3. mshta.exe", "HTTP GET /admin_tool.hta\n(EID 3 → Server lab)", ORANGE_SOFT, ORANGE_BORDER, ORANGE),
+        ("3. mshta.exe", "HTTP GET /admin_tool.hta\n(Không ghi EID 3 trong 30s)", GRAY_SOFT, GRAY_LINE, TEXT_MUTED),
         ("4. Server lab nội bộ", "Trả nội dung .hta\n(Mạng Host-only)", GRAY_SOFT, GRAY_LINE, NAVY),
-        ("5. Ghi marker", "Chạy VBScript\n(EID 11 FileCreate)", GREEN_SOFT, GREEN_BORDER, GREEN),
+        ("5. Ghi marker", "Chạy VBScript (T1059.005)\nEID 11 FileCreate (59/60)", GREEN_SOFT, GREEN_BORDER, GREEN),
     ]
     vx = 0.92
     vw = 2.04
@@ -617,14 +617,14 @@ def build_presentation():
              ],
              fill=BLUE_SOFT, border=BLUE_BORDER, title_size=13.5, body_size=12)
 
-    add_card(s11, 0.88, 4.38, 5.34, 2.15, "Luật cho mshta.exe (tương đương Sigma)",
+    add_card(s11, 0.88, 4.38, 5.34, 2.15, "Luật mshta.exe (3 độc lập + 1 ngữ cảnh)",
              items=[
                  "Chứa URL từ xa (http:// hoặc https://).",
-                 "File .hta không nằm trong Program Files.",
+                 "Không chứa 'Program Files' (lưu ý: rộng ở môi trường thật).",
                  "Case bất thường quanh tên lệnh (vd: MsHtA.eXe).",
-                 "Bị gọi qua powershell.exe kèm URL.",
+                 "Nhánh ngữ cảnh: gọi qua powershell.exe kèm URL.",
              ],
-             fill=BLUE_SOFT, border=BLUE_BORDER, title_size=13.5, body_size=12)
+             fill=BLUE_SOFT, border=BLUE_BORDER, title_size=13.5, body_size=11.8)
 
     # Right column: Layer 2
     add_rect(s11, 6.88, 1.55, 5.8, 5.2, fill=WHITE, border=ORANGE_BORDER, border_pt=1.5, rounded=True)
@@ -640,13 +640,13 @@ def build_presentation():
              fill=ORANGE_SOFT, border=ORANGE_BORDER, title_size=13.5, body_size=12)
 
     # Visual Group Split box
-    add_card(s11, 7.11, 4.38, 5.34, 2.15, "Chống Data Leakage: Group Split theo scenario_id",
+    add_card(s11, 7.11, 4.38, 5.34, 2.15, "Chống Data Leakage: Group Split, 20-seed & LOSO",
              items=[
-                 ("Tập Train:", "Huấn luyện trên 10 kịch bản."),
-                 ("Tập Test (CHƯA THẤY):", "4 kịch bản hoàn toàn mới (B01, BG, P01, V02)."),
-                 ("Ý nghĩa:", "Đo khả năng tổng quát hóa thật trên kịch bản mới, tránh thổi phồng do lặp lệnh."),
+                 ("seed=42:", "Train 10 kịch bản (520), Test 4 kịch bản mới (B01, BG, P01, V02)."),
+                 ("Kiểm định chặt:", "Mở rộng sang 20 seed (0–19) & Leave-One-Scenario-Out (14 folds)."),
+                 ("Ý nghĩa:", "Phản ánh trung thực độ ổn định trên kịch bản mới chưa gặp."),
              ],
-             fill=GREEN_SOFT, border=GREEN_BORDER, title_color=GREEN, title_size=13.5, body_size=12)
+             fill=GREEN_SOFT, border=GREEN_BORDER, title_color=GREEN, title_size=13.5, body_size=11.8)
 
     # =========================================================================
     # SLIDE 12: LỚP 3 (CHAIN/GRAPH) & ENSEMBLE 3 LỚP
@@ -696,7 +696,7 @@ def build_presentation():
     ens_items = [
         ("Ensemble OR (≥ 1/3 lớp báo):", "Ưu tiên Recall tối đa — chỉ cần 1 lớp phát hiện là cảnh báo."),
         ("Ensemble Đa số (≥ 2/3 lớp báo):", "Cân bằng Precision/Recall — giảm cảnh báo giả khi 1 lớp bị nhiễu."),
-        ("Nguyên tắc đánh giá công bằng:", "Chỉ tính Ensemble trên tập kịch bản held-out (chưa xuất hiện lúc train ML)."),
+        ("Kiểm chứng trên LOSO (eval_robustness.py):", "Đo khả năng chặn lan truyền FP đơn lẻ từ Lớp 2 so với phép OR."),
     ]
     add_bullets(s12, 0.9, 5.52, 11.5, 1.15, ens_items, size=12.8, space_after=4)
 
@@ -746,10 +746,10 @@ def build_presentation():
     add_rect(s14, 4.35, 3.78, 5.2, 2.05, fill=WHITE, border=GRAY_LINE, border_pt=1.3, rounded=True)
     add_text(s14, 4.55, 3.9, 4.8, 0.36, "Nguyên nhân & Cách sửa Lớp 3 (Nhiễu Test Harness)", size=14, bold=True, color=NAVY)
     add_bullets(s14, 4.55, 4.28, 4.8, 1.48, [
-        ("File write:", "Loại trừ ground_truth.csv, \\logs\\, \\out\\; giữ \\markers\\."),
-        ("Chuỗi 2 tầng:", "Yêu cầu kèm URL/urlcache (tránh bắt mọi lệnh của runner.ps1)."),
-        ("Tiến trình con:", "Loại trừ conhost.exe do Windows tự sinh khi chạy ẩn."),
-    ], size=11.8, space_after=3)
+        ("180 FP (B01–B03):", "Tín hiệu tiến trình con bắt nhầm conhost.exe → Loại trừ conhost.exe."),
+        ("60 FP (B05):", "Chuỗi 2 tầng powershell→cmd → Yêu cầu kèm URL/urlcache."),
+        ("Phòng nhiễu file:", "Loại trừ thêm ground_truth.csv, \\logs\\, \\out\\; giữ \\markers\\."),
+    ], size=11.6, space_after=3)
 
     add_arrow(s14, 9.68, 4.65, w=0.35, h=0.28, color=GREEN)
 
@@ -765,47 +765,48 @@ def build_presentation():
              size=13, bold=True, color=NAVY, valign=MSO_ANCHOR.MIDDLE)
 
     # =========================================================================
-    # SLIDE 15: KẾT QUẢ CUỐI CÙNG & SO SÁNH CÔNG BẰNG
+    # SLIDE 15: KẾT QUẢ TỔNG HỢP, 20-SEED, LOSO & ENSEMBLE
     # =========================================================================
     s15 = prs.slides.add_slide(blank)
-    add_content_chrome(s15, "Kết quả cuối cùng & So sánh công bằng",
-                       "Cả 3 lớp và Ensemble đều đạt F1 = 1.000, FPR = 0.000 sau khi tinh chỉnh v2", 16)
+    add_content_chrome(s15, "Kết quả tổng hợp, Kiểm định 20-seed, LOSO & Ensemble",
+                       "Đánh giá trung thực trên cả cấu hình seed=42 lẫn 20 seed và Leave-One-Scenario-Out (14 folds)", 16)
 
-    # Main table (5 clean columns: drop redundant TP/TN raw counts)
-    t15 = s15.shapes.add_table(6, 5, Inches(0.65), Inches(1.65), Inches(8.6), Inches(3.85))
+    # Main table matching Table 5.2 in report
+    t15 = s15.shapes.add_table(7, 5, Inches(0.65), Inches(1.58), Inches(8.65), Inches(4.02))
     style_table(
         t15.table,
-        [2.5, 2.8, 1.1, 1.1, 1.1],
-        ["Lớp / Mô hình", "Phạm vi đánh giá", "Precision", "Recall", "FPR"],
+        [2.75, 2.55, 1.15, 1.15, 1.05],
+        ["Lớp / Chế độ đánh giá", "Phạm vi", "Precision", "Recall / F1", "FPR"],
         [
-            ["Lớp 1 (Rule v2)", "Toàn bộ dataset (664 mẫu)", "1.000", "1.000", "0.000"],
-            ["Lớp 2 (ML - RF)", "4 kịch bản chưa thấy lúc train", "1.000", "1.000", "0.000"],
-            ["Lớp 3 (Chain v2)", "Toàn bộ dataset (664 mẫu)", "1.000", "1.000", "0.000"],
-            ["Ensemble OR (≥1/3)", "Tập so sánh công bằng (held-out)", "1.000", "1.000", "0.000"],
-            ["Ensemble Đa số (≥2/3)", "Tập so sánh công bằng (held-out)", "1.000", "1.000", "0.000"],
+            ["Lớp 1 (Rule v2)", "664 mẫu (in-sample)", "1.000", "1.000", "0.0%"],
+            ["Lớp 3 (Chain v2)", "664 mẫu (in-sample)", "1.000", "1.000", "0.0%"],
+            ["Lớp 2 (ML — 20 seed)", "20 lần Group Split", "10/20 = 1.0", "Mean 0.789", "Min 0.250"],
+            ["Lớp 2 (ML — LOSO)", "14 folds (664 mẫu)", "0.833", "0.833", "19.7%"],
+            ["Ensemble OR (ML LOSO)", "Toàn bộ 664 mẫu", "0.857", "F1: 0.923", "19.7%"],
+            ["Ensemble Đa số (ML LOSO)", "Toàn bộ 664 mẫu", "1.000", "1.000", "0.0%"],
         ],
         highlight_last=True
     )
 
-    # Right KPI stack (crisp, non-repetitive)
+    # Right KPI stack (honest, matching report)
     stat_boxes = [
-        ("664 mẫu", "Tổng dữ liệu sạch", "Gồm 13 kịch bản + phiên nền BG", BLUE, BLUE_SOFT, BLUE_BORDER),
-        ("4 kịch bản", "Tập test chưa từng thấy", "B01, BG, P01 và V02 (held-out)", ORANGE, ORANGE_SOFT, ORANGE_BORDER),
-        ("0% FPR", "Không còn báo động giả", "Đồng nhất trên cả 3 lớp & Ensemble", GREEN, GREEN_SOFT, GREEN_BORDER),
+        ("17 lệnh", "Cỡ mẫu hiệu dụng nhỏ", "664 dòng lặp từ 17 CommandLine", BLUE, BLUE_SOFT, BLUE_BORDER),
+        ("F1 = 0.833", "Lớp 2 — LOSO (14 folds)", "Sót 60 P04 (-decode), 60 FP ở B05", ORANGE, ORANGE_SOFT, ORANGE_BORDER),
+        ("10/20 seed", "Độ nhạy chia dữ liệu", "Trung bình 0.789, thấp nhất 0.250", RED, RED_SOFT, RED_BORDER),
     ]
     for i, (sn, st, sd, sc, sb, sbd) in enumerate(stat_boxes):
-        sy = 1.65 + i * 1.35
-        add_rect(s15, 9.52, sy, 3.16, 1.18, fill=sb, border=sbd, border_pt=1.4, rounded=True)
-        add_text(s15, 9.7, sy + 0.08, 2.8, 0.45, sn, size=24, bold=True, color=sc)
-        add_text(s15, 9.7, sy + 0.55, 2.8, 0.28, st, size=12, bold=True, color=NAVY)
-        add_text(s15, 9.7, sy + 0.84, 2.8, 0.28, sd, size=10.5, color=TEXT_DARK)
+        sy = 1.58 + i * 1.38
+        add_rect(s15, 9.52, sy, 3.16, 1.22, fill=sb, border=sbd, border_pt=1.4, rounded=True)
+        add_text(s15, 9.7, sy + 0.08, 2.8, 0.45, sn, size=23, bold=True, color=sc)
+        add_text(s15, 9.7, sy + 0.56, 2.8, 0.28, st, size=11.8, bold=True, color=NAVY)
+        add_text(s15, 9.7, sy + 0.86, 2.8, 0.3, sd, size=10.2, color=TEXT_DARK)
 
-    # Bottom explanation box
-    add_rect(s15, 0.65, 5.75, 12.03, 1.0, fill=WHITE, border=GRAY_LINE, border_pt=1.3, rounded=True)
-    add_rect(s15, 0.65, 5.75, 0.1, 1.0, fill=ORANGE)
-    add_text(s15, 0.92, 5.86, 11.55, 0.8,
-             "Lưu ý quan trọng: Con số F1 = 1.000 phản ánh khả năng phân tách tốt trên 13 kịch bản lab đã thiết kế — KHÔNG có nghĩa là hệ thống bất khả xâm phạm. Slide tiếp theo dùng Ablation Study và SHAP để kiểm chứng xem mô hình có đang \"học vẹt\" hay phụ thuộc vào một tín hiệu duy nhất hay không.",
-             size=13, color=TEXT_DARK, valign=MSO_ANCHOR.MIDDLE)
+    # Bottom honest caveat box
+    add_rect(s15, 0.65, 5.78, 12.03, 0.98, fill=WHITE, border=GRAY_LINE, border_pt=1.3, rounded=True)
+    add_rect(s15, 0.65, 5.78, 0.1, 0.98, fill=ORANGE)
+    add_text(s15, 0.92, 5.86, 11.55, 0.82,
+             "Diễn giải thận trọng: Vì Lớp 1 và Lớp 3 đã tinh chỉnh in-sample đạt 100%, dòng Ensemble Đa số (≥2/3) không chứng minh lợi ích vượt trội của việc kết hợp — nó chỉ minh họa khả năng chặn lan truyền 60 FP từ Lớp 2 so với phép OR (FPR = 19.7%).",
+             size=12.6, color=TEXT_DARK, valign=MSO_ANCHOR.MIDDLE)
 
     # =========================================================================
     # SLIDE 16: ABLATION STUDY & GIẢI THÍCH MÔ HÌNH (SHAP)
@@ -826,21 +827,21 @@ def build_presentation():
     )
     add_card(
         s16, 0.65, 3.3, 5.85, 1.72,
-        "Lớp 2 (ML) — Phát hiện Shortcut Learning",
+        "Lớp 2 (ML) — Shortcut Learning & Thí nghiệm LOSO",
         items=[
-            ("Bỏ nhóm độ dài lệnh:", "Recall tụt mạnh từ 1.0 xuống 0.25 (bỏ sót toàn bộ P01)."),
-            ("Giải thích SHAP:", "Độ dài lệnh (cmdline & parent_cmdline) chi phối mạnh nhất quyết định của mô hình."),
+            ("Bỏ nhóm độ dài (seed=42):", "Recall tụt 1.0 → 0.25 (sót toàn bộ P01); bỏ URL vẫn 80/80."),
+            ("Kiểm chứng LOSO B05:", "Bỏ parent_cmdline_length hay thêm programfiles vẫn 60 FP ở B05 (nhiều khả năng do cụm đặc trưng tương quan & lệch kịch bản mshta)."),
         ],
-        fill=ORANGE_SOFT, border=ORANGE, accent_bar=ORANGE, title_color=ORANGE, title_size=14, body_size=12.5
+        fill=ORANGE_SOFT, border=ORANGE, accent_bar=ORANGE, title_color=ORANGE, title_size=13.5, body_size=11.3
     )
     add_card(
         s16, 0.65, 5.18, 5.85, 1.62,
-        "Lớp 3 (Chain) — Phụ thuộc mạnh vào FileCreate",
+        "Lớp 3 (Chain) — Phụ thuộc EID 11 & đường dẫn \\markers\\",
         items=[
-            ("Tín hiệu ghi file (EID 11):", "Quyết định tới 99.7% mẫu phát hiện; bỏ đi Recall tụt còn 0.32."),
-            ("Tiến trình con:", "Chưa kích hoạt vì file .hta mô phỏng trong lab không spawn shell thật."),
+            ("Bỏ đường dẫn lab '\\markers\\':", "Recall tụt mạnh từ 1.000 → 0.547 (lọt P01, V01, 43/60 P02)."),
+            ("Bỏ toàn bộ EID 11:", "Recall chỉ còn 0.325 (nhánh tiến trình con chưa kích hoạt)."),
         ],
-        fill=RED_SOFT, border=RED_BORDER, accent_bar=RED, title_color=RED, title_size=14, body_size=12.5
+        fill=RED_SOFT, border=RED_BORDER, accent_bar=RED, title_color=RED, title_size=13.5, body_size=11.8
     )
 
     # Right: SHAP bar chart
@@ -859,35 +860,35 @@ def build_presentation():
         s17, 0.65, 1.6, 3.83, 5.15,
         "Điểm mạnh",
         items=[
-            ("Telemetry thật:", "Thu đầy đủ Sysmon EID 1/3/11/22 trong lab cô lập an toàn."),
-            ("PE Metadata:", "Lọc bằng OriginalFileName bắt tốt biến thể đổi tên (V02)."),
-            ("Chống Leakage:", "Chia train/test theo scenario_id (Group Split)."),
-            ("Minh bạch:", "Có Error Analysis v1→v2, Ablation Study & SHAP."),
+            ("Telemetry thật:", "7.322 sự kiện Sysmon (EID 1/3/11/22) trong lab cô lập, công khai đủ lab/ & scripts/."),
+            ("PE Metadata:", "Lọc bằng OriginalFileName bắt tốt biến thể đổi tên (T1036.003)."),
+            ("Đánh giá chặt:", "Có Group Split, 20-seed, LOSO 14 folds và thử nghiệm bỏ/thêm đặc trưng."),
+            ("Minh bạch:", "Báo cáo đủ v1→v2, Ablation (\\markers\\), SHAP & Sigma UUID v4."),
         ],
-        fill=GREEN_SOFT, border=GREEN_BORDER, title_color=GREEN, accent_bar=GREEN, title_size=16, body_size=12.8
+        fill=GREEN_SOFT, border=GREEN_BORDER, title_color=GREEN, accent_bar=GREEN, title_size=16, body_size=12.2
     )
 
     add_card(
         s17, 4.75, 1.6, 3.83, 5.15,
         "Giới hạn & Bề mặt Bypass",
         items=[
-            ("Dữ liệu lab:", "13 kịch bản lặp lại ít biến thiên; tập nền thủ công còn nhỏ."),
-            ("Bypass Lớp 1:", "Cờ thay thế (-verifyctl, /decode) hoặc chèn chuỗi 'program files'."),
-            ("Bypass Lớp 2:", "Adversarial padding thay đổi độ dài CommandLine."),
-            ("Bypass Lớp 3:", "Tấn công fileless (in-memory) hoặc sleep > 30 giây."),
+            ("Dữ liệu & Lọc EID 11:", "Chỉ 17 CommandLine lặp lại; Lớp 3 không thấy file ghi ngoài \\Users\\, \\Temp\\, D05_Lab."),
+            ("Phụ thuộc \\markers\\:", "Bỏ đường dẫn lab làm Recall Lớp 3 giảm còn 0.547; v2 chỉnh in-sample."),
+            ("Bypass Lớp 1 & 2:", "-verifyctl, /decode, mshta inline, hoặc Adversarial Padding."),
+            ("Bypass Lớp 3:", "Fileless in-memory, sleep > 30s, hoặc PPID Spoofing thật."),
         ],
-        fill=ORANGE_SOFT, border=ORANGE_BORDER, title_color=ORANGE, accent_bar=ORANGE, title_size=16, body_size=12.8
+        fill=ORANGE_SOFT, border=ORANGE_BORDER, title_color=ORANGE, accent_bar=ORANGE, title_size=16, body_size=12.0
     )
 
     add_card(
         s17, 8.85, 1.6, 3.83, 5.15,
         "Hướng phát triển",
         items=[
-            ("Mở rộng dữ liệu:", "Tăng nền benign thực tế & thêm biến thể fileless / LOLBins khác (rundll32, regsvr32, bitsadmin)."),
-            ("Whitelist chuẩn:", "Thay loại trừ đường dẫn cứng bằng chữ ký số / ACL tiến trình."),
-            ("Đánh giá sâu hơn:", "Áp dụng Leave-One-Scenario-Out CV thay vì 1 seed cố định."),
+            ("Kiểm chứng cơ chế:", "Bật Sysmon EID 7 (ImageLoad), Procmon, phân tích PE & đối chiếu HTTP log cho V03/V04."),
+            ("Mở rộng thực nghiệm:", "Đo thực tế các bypass (-verifyctl, mshta inline) & thêm rundll32, regsvr32, bitsadmin."),
+            ("Triển khai thực tế:", "Thay whitelist đường dẫn cứng bằng chữ ký số/ACL; tích hợp SIEM + AMSI/ASR."),
         ],
-        fill=BLUE_SOFT, border=BLUE_BORDER, title_color=BLUE, accent_bar=BLUE, title_size=16, body_size=12.8
+        fill=BLUE_SOFT, border=BLUE_BORDER, title_color=BLUE, accent_bar=BLUE, title_size=16, body_size=12.2
     )
 
     # =========================================================================
@@ -904,12 +905,12 @@ def build_presentation():
     add_rect(s18, 1.1, 3.72, 2.2, 0.08, fill=ORANGE)
     add_text(s18, 1.1, 4.15, 8.0, 0.65, "Diệc Chí Tường", size=26, bold=True, color=BLUE_LIGHT)
 
-    out_v2 = ROOT / "D05_LOLBins_Presentation_v2.pptx"
+    out_v2 = OUT_PATH
     try:
         prs.save(str(out_v2))
         saved = out_v2
     except PermissionError:
-        saved = ROOT / "D05_LOLBins_Presentation_v3.pptx"
+        saved = ROOT / "docs" / "D05_LOLBins_Presentation_v3.pptx"
         prs.save(str(saved))
     print(f"Đã tạo thành công: {saved} ({len(prs.slides)} slides)")
 
