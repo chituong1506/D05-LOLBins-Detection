@@ -13,11 +13,11 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
-ROOT = Path(r"d:\HK5_2026\NT230\Project")
-OUT_PATH = ROOT / "D05_LOLBins_Presentation.pptx"
+ROOT = Path(__file__).resolve().parent.parent
+OUT_PATH = ROOT / "docs" / "D05_LOLBins_Presentation_v2.pptx"
 
-IMG_ARCH = ROOT / "Kiến trúc hệ thống.png"
-IMG_SHAP = ROOT / "scripts" / "shap_bar.png"
+IMG_ARCH = ROOT / "figures" / "Kiến trúc hệ thống.png"
+IMG_SHAP = ROOT / "figures" / "shap_bar.png"
 
 # ===== Bảng màu sáng hiện đại (UIT-inspired Tech Palette) =====
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)

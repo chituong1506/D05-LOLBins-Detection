@@ -25,29 +25,28 @@ Hướng dẫn tái lập toàn bộ pipeline: dựng lab → thu dữ liệu �
 
 ```
 D:\HK5_2026\NT230\Project\
-├── D05_data\
-│   ├── batch1\sysmon_batch1.jsonl, ground_truth_batch1.csv
-│   ├── batch2\sysmon_batch2.jsonl, ground_truth_batch2.csv
-│   ├── batch3\sysmon_batch3.jsonl, ground_truth_batch3.csv
-│   ├── batch4\sysmon_batch4.jsonl, ground_truth_batch4.csv
-│   └── background\sysmon_background.jsonl, background_window.csv
-└── scripts\
-    ├── parse_label.py       — gộp log, gán nhãn, xuất dataset.csv
-    ├── detector_rule.py     — Lớp 1: rule tĩnh trên CommandLine
-    ├── train.py             — Lớp 2: RandomForest, chia theo scenario_id
-    ├── correlate.py         — Lớp 3: chain/graph correlation
-    ├── evaluate.py          — Tổng hợp & so sánh 3 lớp
-    ├── eval_robustness.py   — Kiểm định 20-seed, LOSO, ablation \\markers\\ & EID 22
-    ├── demo_live.py         — Demo kiểm thử trực tiếp 3 lớp (dữ liệu thật + nhập lệnh mới)
-    ├── runner.ps1           — [CHỈ CHẠY TRONG VM CÔ LẬP] Script chạy 13 kịch bản tự động
-    ├── sysmonconfig.xml     — [CHỈ CHẠY TRONG VM CÔ LẬP] Cấu hình Sysmon (schema 4.90)
-    ├── admin_tool.hta       — [CHỈ CHẠY TRONG VM CÔ LẬP] Mẫu HTA vô hại chỉ ghi marker text
-    ├── dataset.csv                 (sinh ra)
-    ├── rule_predictions.csv        (sinh ra)
-    ├── ml_predictions.csv          (sinh ra)
-    ├── model.joblib                (sinh ra)
-    ├── chain_predictions.csv       (sinh ra)
-    └── comparison_report.csv       (sinh ra)
+├── README.md                  — Hướng dẫn tổng quan & tái lập
+├── KET_QUA_CHI_TIET.md        — Nhật ký kết quả v1 → v2, Ablation & SHAP
+├── SAFETY_CHECKLIST.md        — Danh mục kiểm soát an toàn phòng lab
+├── D05_data\                  — Log Sysmon & ground truth gốc (batch1..4 + background)
+├── lab\                       — [CHỈ CHẠY TRONG VM CÔ LẬP]
+│   ├── runner.ps1             — Script chạy 13 kịch bản tự động
+│   ├── sysmonconfig.xml       — Cấu hình Sysmon (schema 4.90)
+│   └── admin_tool.hta         — Mẫu HTA vô hại chỉ ghi marker text
+├── scripts\                   — Pipeline phát hiện 3 lớp phía Host & đầu ra CSV/model
+│   ├── parse_label.py         — Gộp log, gán nhãn, xuất dataset.csv
+│   ├── detector_rule.py       — Lớp 1: rule tĩnh trên CommandLine
+│   ├── train.py               — Lớp 2: RandomForest, chia theo scenario_id
+│   ├── correlate.py           — Lớp 3: chain/graph correlation (30s)
+│   ├── evaluate.py            — Tổng hợp & so sánh 3 lớp
+│   ├── ablation.py            — Ablation Study trên 3 lớp
+│   ├── shap_explain.py        — Giải thích mô hình bằng SHAP
+│   ├── eval_robustness.py     — Kiểm định 20-seed, LOSO, ablation \markers\ & EID 22
+│   ├── demo_live.py           — Demo kiểm thử trực tiếp 3 lớp
+│   └── dataset.csv, model.joblib, *_predictions*.csv, comparison_report.csv
+├── figures\                   — Toàn bộ sơ đồ, ảnh thực nghiệm thật & biểu đồ SHAP
+├── docs\                      — Báo cáo đồ án (.docx) và slide thuyết trình (.pptx)
+└── tools\                     — Script sinh báo cáo, sơ đồ và slide
 ```
 
 Trong VM: `C:\D05_Lab\{tools, samples, markers, logs, scripts, out}`.

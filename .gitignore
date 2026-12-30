@@ -12,6 +12,10 @@ venv/
 Thumbs.db
 .DS_Store
 
-# Unrelated / superseded files
+# Unrelated / superseded / local large files
+archive/
+docs/VideoDemo.mp4
+docs/D05_KichBan_*.docx
+tools/generate_full_doc.py
 BaoCao_DoAn_A01_ThuDuc_FloodWarning*.pptx
 D05_LOLBins_Presentation.pptx

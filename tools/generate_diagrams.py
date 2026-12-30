@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-ROOT = Path(r"d:\HK5_2026\NT230\Project")
+ROOT = Path(__file__).resolve().parent.parent
 FIG_DIR = ROOT / "figures"
 FIG_DIR.mkdir(exist_ok=True)
 
@@ -119,7 +119,7 @@ def build_arch_diagram():
     draw_arrow(ax, 4.07, y3 + h3 / 2, 4.53, y3 + h3 / 2)
     draw_arrow(ax, 8.02, y3 + h3 / 2, 8.48, y3 + h3 / 2)
 
-    out_path = ROOT / "Kiến trúc hệ thống.png"
+    out_path = FIG_DIR / "Kiến trúc hệ thống.png"
     fig.savefig(out_path, bbox_inches="tight", facecolor="white", pad_inches=0.12)
     plt.close(fig)
     print(f"Đã vẽ lại Hình 3.1: {out_path}")
@@ -191,7 +191,7 @@ def build_v04_diagram():
              "Target: C:\\D05_Lab\\markers\\mshta_marker.txt",
              fc="#FFFFFF", ec="#222222", lw=1.1, title_size=8.6, body_size=8.1)
 
-    out_path = ROOT / "Sơ đồ luồng V04.png"
+    out_path = FIG_DIR / "Sơ đồ luồng V04.png"
     fig.savefig(out_path, bbox_inches="tight", facecolor="white", pad_inches=0.12)
     plt.close(fig)
     print(f"Đã vẽ lại Hình 3.3: {out_path}")

@@ -19,16 +19,16 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
-ROOT = Path(r"d:\HK5_2026\NT230\Project")
-OUT_DOCX = ROOT / "BaoCao_DoAn_NT230_D05_NhomG14.docx"
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DOCX = ROOT / "docs" / "BaoCao_DoAn_NT230_D05_NhomG14.docx"
 LOGO_PATH = Path(r"C:\Users\Admin\.gemini\antigravity\brain\94ca0c70-e265-40b5-a5f7-bd8f983801b4\scratch\uit_logo_final.png")
 
-IMG_ARCH = ROOT / "Kiến trúc hệ thống.png"
-IMG_P01 = ROOT / "Sơ đồ luồng P01.png"
-IMG_V04 = ROOT / "Sơ đồ luồng V04.png"
+IMG_ARCH = ROOT / "figures" / "Kiến trúc hệ thống.png"
+IMG_P01 = ROOT / "figures" / "Sơ đồ luồng P01.png"
+IMG_V04 = ROOT / "figures" / "Sơ đồ luồng V04.png"
 IMG_LAB_VM = ROOT / "figures" / "lab_vm_v02_sysmon.png"
 IMG_LAB_HTTP = ROOT / "figures" / "lab_host_http_server.png"
-IMG_SHAP = ROOT / "scripts" / "shap_bar.png"
+IMG_SHAP = ROOT / "figures" / "shap_bar.png"
 
 BLACK = RGBColor(0x00, 0x00, 0x00)
 DARK_GRAY = RGBColor(0x33, 0x33, 0x33)
@@ -614,7 +614,7 @@ def build_report():
     )
     add_code_block(
         doc,
-        "Trích đoạn 2.1: Mã nguồn tệp mẫu vô hại admin_tool.hta (11 dòng, scripts/admin_tool.hta)",
+        "Trích đoạn 2.1: Mã nguồn tệp mẫu vô hại admin_tool.hta (11 dòng, lab/admin_tool.hta)",
         '<html><head>\n'
         '<HTA:APPLICATION ID="d05" SHOWINTASKBAR="no" WINDOWSTATE="minimize"/>\n'
         '<script language="VBScript">\n'
@@ -1015,7 +1015,7 @@ def build_report():
     add_sec(doc, "5.6. Kiểm thử trực tiếp và phạm vi tái lập")
     add_body(
         doc,
-        "Toàn bộ dữ liệu log Sysmon (D05_data/), mã nguồn 9 script Python phân tích phía Host (parse_label.py, detector_rule.py, train.py, correlate.py, evaluate.py, ablation.py, shap_explain.py, eval_robustness.py, demo_live.py), mô hình model.joblib, tài liệu hướng dẫn (README.md, SAFETY_CHECKLIST.md) cùng 3 tệp cấu hình và mô phỏng vô hại phía máy ảo (scripts/runner.ps1, scripts/sysmonconfig.xml, scripts/admin_tool.hta — kèm cảnh báo chỉ chạy trong VM cô lập) đều đã được công khai tại kho GitHub (https://github.com/chituong1506/D05-LOLBins-Detection). Chỉ còn hai tệp phụ trợ nhỏ của phiên thu bổ sung (runner_fix.ps1 cho batch4 và tệp đối chứng helpdesk.hta) đang lưu trong snapshot S2_SCRIPTS_READY."
+        "Toàn bộ dữ liệu log Sysmon (D05_data/), mã nguồn 9 script Python phân tích phía Host (scripts/: parse_label.py, detector_rule.py, train.py, correlate.py, evaluate.py, ablation.py, shap_explain.py, eval_robustness.py, demo_live.py), mô hình model.joblib, tài liệu hướng dẫn (README.md, SAFETY_CHECKLIST.md) cùng 3 tệp cấu hình và mô phỏng vô hại phía máy ảo (lab/runner.ps1, lab/sysmonconfig.xml, lab/admin_tool.hta — kèm cảnh báo chỉ chạy trong VM cô lập) đều đã được công khai tại kho GitHub (https://github.com/chituong1506/D05-LOLBins-Detection). Chỉ còn hai tệp phụ trợ nhỏ của phiên thu bổ sung (runner_fix.ps1 cho batch4 và tệp đối chứng helpdesk.hta) đang lưu trong snapshot S2_SCRIPTS_READY."
     )
 
     # =========================================================================
@@ -1197,7 +1197,7 @@ def build_report():
         doc.save(str(OUT_DOCX))
         saved = OUT_DOCX
     except PermissionError:
-        saved = ROOT / "BaoCao_DoAn_NT230_D05_NhomG14_v2.docx"
+        saved = ROOT / "docs" / "BaoCao_DoAn_NT230_D05_NhomG14_v2.docx"
         doc.save(str(saved))
     print(f"Đã xuất báo cáo hoàn chỉnh (đã sửa toàn bộ lỗi review): {saved}")
 
