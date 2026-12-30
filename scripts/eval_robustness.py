@@ -117,6 +117,28 @@ def main():
             f"F1={m_l['f1']:.3f} FPR={m_l['fpr']:.3f} | Lỗi={errs}"
         )
 
+    # Kiểm chứng thêm đặc trưng cmdline_target_in_programfiles trong LOSO
+    df_pf = df.copy()
+    df_pf["cmdline_target_in_programfiles"] = df_pf["CommandLine"].fillna("").str.lower().str.contains("program files")
+    for label, feats in [
+        ("+ cmdline_target_in_programfiles (19 feats)", all_feats + ["cmdline_target_in_programfiles"]),
+        ("+ programfiles & bỏ cả 2 độ dài (17 feats)", [c for c in all_feats if c not in ("parent_cmdline_length", "cmdline_length")] + ["cmdline_target_in_programfiles"]),
+    ]:
+        p_loso = pd.Series(index=df_pf.index, dtype=int)
+        for sid in sorted(df_pf["scenario_id"].unique()):
+            tr = df_pf[df_pf["scenario_id"] != sid]
+            te = df_pf[df_pf["scenario_id"] == sid]
+            Xtr = pd.get_dummies(tr[feats])
+            Xte = pd.get_dummies(te[feats]).reindex(columns=Xtr.columns, fill_value=0)
+            clf = RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=42).fit(Xtr, tr["y"])
+            p_loso.loc[te.index] = clf.predict(Xte)
+        m_l = T.compute_metrics(df_pf["y"].values, p_loso.values)
+        errs = df_pf.loc[p_loso != df_pf["y"], "scenario_id"].value_counts().to_dict()
+        print(
+            f"  {label:46s}: TP={m_l['tp']} FP={m_l['fp']} FN={m_l['fn']} TN={m_l['tn']} | "
+            f"F1={m_l['f1']:.3f} FPR={m_l['fpr']:.3f} | Lỗi={errs}"
+        )
+
     # 5. Thống kê Top QueryName của sự kiện EID 22 (DNSQuery)
     e22 = all_ev[all_ev["EventId"] == 22]
     e22_lol = e22["Image"].fillna("").str.lower().str.contains("mshta|certutil|cu\\.exe|winword").sum()
