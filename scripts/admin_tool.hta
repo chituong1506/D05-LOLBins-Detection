@@ -1,0 +1,11 @@
+<html><head>
+<HTA:APPLICATION ID="d05" SHOWINTASKBAR="no" WINDOWSTATE="minimize"/>
+<script language="VBScript">
+Sub Window_OnLoad
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  Set f = fso.CreateTextFile("C:\D05_Lab\markers\mshta_marker.txt", True)
+  f.WriteLine "D05_MARKER " & Now
+  f.Close
+  window.close
+End Sub
+</script></head><body></body></html>

@@ -483,6 +483,7 @@ def build_report():
         "Bảng 3.2: Danh mục kiểm tra an toàn thực nghiệm (Safety Checklist).",
         "Bảng 3.3: Danh sách 14 kịch bản (13 tự động + nền BG) và số lượng mẫu sau làm sạch.",
         "Bảng 3.4: Phân tích Trade-off của 4 biến thể né tránh (V01–V04) dựa trên telemetry thực tế.",
+        "Bảng 3.5: Thống kê 6 tên miền (QueryName) phổ biến nhất trong 2.798 sự kiện Sysmon EID 22.",
         "Bảng 4.1: Danh mục 18 đặc trưng tĩnh đầu vào cho mô hình Lớp 2.",
         "Bảng 5.1: Kết quả phân tích lỗi và tinh chỉnh Lớp 1, Lớp 3 từ v1 sang v2.",
         "Bảng 5.2: Kết quả đánh giá tổng hợp 3 lớp, 20-seed, Leave-One-Scenario-Out và Ensemble.",
@@ -572,7 +573,7 @@ def build_report():
         doc,
         "Bài toán phát hiện hành vi lạm dụng LOLBins đã được tiếp cận theo ba hướng chính trong các công trình nghiên cứu và hệ thống phòng thủ hiện đại:"
     )
-    add_bullet(doc, "Barr-Smith et al. (IEEE S&P 2021, công trình Survivalism) [12] tiến hành khảo sát quy mô lớn trên hàng trăm nghìn mẫu mã độc Windows thực tế, chứng minh các tiện ích hệ thống như cmd.exe, powershell.exe, mshta.exe và certutil.exe xuất hiện phổ biến trong các chiến dịch thực chiến và lý giải vì sao cơ chế quét chữ ký tệp truyền thống không thể ngăn chặn triệt để.", bold_prefix="Khảo sát thực nghiệm quy mô lớn: ")
+    add_bullet(doc, "Barr-Smith et al. (IEEE S&P 2021, công trình Survivalism) [12] tiến hành khảo sát thực nghiệm quy mô lớn trên 31.805.549 mẫu mã độc Windows, ghi nhận tỷ lệ xuất hiện kỹ thuật LotL trung bình 9,41% trên toàn tập và tăng lên 26,26% ở nhóm mẫu tấn công có chủ đích (APT), đồng thời chỉ ra khoảng trống phát hiện phổ biến của các phần mềm diệt virus thương mại dựa trên chữ ký tệp.", bold_prefix="Khảo sát thực nghiệm quy mô lớn: ")
     add_bullet(doc, "Ongun et al. (RAID 2021, hệ thống LOLAL) [13] đề xuất kết hợp biểu diễn ngữ nghĩa chuỗi lệnh (word embeddings) với học chủ động (Active Learning) trên dữ liệu dòng lệnh doanh nghiệp, giúp giảm chi phí gán nhãn thủ công và nâng cao khả năng phát hiện các biến thể tham số mới chưa gặp.", bold_prefix="Học máy trên chuỗi dòng lệnh: ")
     add_bullet(doc, "Các kho luật mở như SigmaHQ [10] và danh mục LOLBAS [2] tập trung chuẩn hóa luật tĩnh trên Sysmon/EDR, trong khi nhiều giải pháp EDR hiện đại mở rộng sang đồ thị nguồn gốc tiến trình (Provenance Graph) để phát hiện chuỗi tấn công đa tầng.", bold_prefix="Luật chuẩn hóa và đồ thị hành vi: ")
     add_body(
@@ -609,7 +610,26 @@ def build_report():
     )
     add_body(
         doc,
-        "Khi truyền đối số là một URL (ví dụ mshta.exe http://192.168.153.1:8000/admin_tool.hta), lớp mạng WinINet/urlmon.dll tải nội dung HTA về bộ nhớ để thực thi ngay mà kẻ tấn công không cần bước tải tệp nhị phân xuống đĩa trước. (Lưu ý: các DLL/API nêu trên được dẫn theo tài liệu cơ chế Windows; trong phạm vi lab, cấu hình Sysmon mới bật EID 1, 3, 11, 22 và chưa bật EID 7 ImageLoad hay API Monitor để ghi trực tiếp chuỗi nạp DLL.)"
+        "Khi truyền đối số là một URL (ví dụ mshta.exe http://192.168.153.1:8000/admin_tool.hta), lớp mạng WinINet/urlmon.dll tải nội dung HTA về bộ nhớ để thực thi ngay mà kẻ tấn công không cần bước tải tệp nhị phân xuống đĩa trước. (Lưu ý: các DLL/API nêu trên được dẫn theo tài liệu cơ chế Windows; tệp cấu hình sysmonconfig.xml trong lab khai báo lọc ProcessCreate, NetworkConnect, DnsQuery, FileCreate và chưa bật EID 7 ImageLoad hay Process Monitor để chụp trực tiếp chuỗi nạp DLL.)"
+    )
+    add_code_block(
+        doc,
+        "Trích đoạn 2.1: Mã nguồn tệp mẫu vô hại admin_tool.hta (11 dòng, scripts/admin_tool.hta)",
+        '<html><head>\n'
+        '<HTA:APPLICATION ID="d05" SHOWINTASKBAR="no" WINDOWSTATE="minimize"/>\n'
+        '<script language="VBScript">\n'
+        'Sub Window_OnLoad\n'
+        '  Set fso = CreateObject("Scripting.FileSystemObject")\n'
+        '  Set f = fso.CreateTextFile("C:\\D05_Lab\\markers\\mshta_marker.txt", True)\n'
+        '  f.WriteLine "D05_MARKER " & Now\n'
+        '  f.Close\n'
+        '  window.close\n'
+        'End Sub\n'
+        '</script></head><body></body></html>'
+    )
+    add_body(
+        doc,
+        "Trích đoạn 2.1 minh họa rõ cơ chế hoạt động thực tế của mshta.exe: thẻ <HTA:APPLICATION> đặt thuộc tính SHOWINTASKBAR=\"no\" và WINDOWSTATE=\"minimize\" để ẩn cửa sổ thực thi; ngay khi sự kiện Window_OnLoad kích hoạt, trình thông dịch VBScript (T1059.005) khởi tạo đối tượng COM Scripting.FileSystemObject nhằm ghi đúng một dòng văn bản vô hại vào tệp marker (tạo ra Sysmon EID 11) rồi tự đóng tiến trình bằng window.close."
     )
 
     add_sec(doc, "2.3. Cơ chế hoạt động của certutil.exe (MITRE T1105 & T1140)")
@@ -746,14 +766,24 @@ def build_report():
     add_subsec(doc, "Bằng chứng ảnh chụp và trích đoạn Telemetry Sysmon thực tế")
     add_body(
         doc,
-        "Hình 3.4 và Hình 3.5 ghi lại trực tiếp màn hình thực nghiệm trong phiên chạy kiểm chứng trên máy ảo Windows 10 và máy chủ HTTP trên máy Host: quá trình sao chép đổi tên certutil.exe → cu.exe (T1036.003), tải tệp marker qua HTTP (T1105), Event Viewer hiển thị chuỗi sự kiện Sysmon EID 1/3/11 và log phía HTTP Server ghi nhận truy vấn GET /admin_tool.hta và 2 lần GET /marker.txt từ địa chỉ IP máy ảo 192.168.153.162."
+        "Hình 3.4 và Hình 3.5 ghi lại trực tiếp màn hình thực nghiệm trong phiên chạy kiểm chứng trực tiếp ngày 09/12/2026 trên máy ảo Windows 10 và HTTP Server phía Host (tách biệt với tập log định lượng thu ngày 15/11/2026 trong D05_data/): quá trình sao chép đổi tên certutil.exe → cu.exe (T1036.003), tải tệp marker qua HTTP (T1105), Event Viewer hiển thị chuỗi sự kiện Sysmon trên kênh Operational (bao gồm cả EID 5 ProcessTerminate do Sysmon ghi nhận mặc định, trong khi tập .jsonl xuất qua lệnh Get-WinEvent lọc riêng 4 mã 1, 3, 11, 22), và log HTTP Server ghi nhận truy vấn GET /admin_tool.hta cùng 2 lần GET /marker.txt từ IP máy ảo 192.168.153.162."
     )
-    add_figure(doc, IMG_LAB_VM, "Hình 3.4: Ảnh chụp thực nghiệm trên máy ảo Windows 10 (PowerShell thực thi biến thể V02/cu.exe và Sysmon Event Viewer ghi nhận EID 1, 3, 5, 11).", width_cm=14.5)
-    add_figure(doc, IMG_LAB_HTTP, "Hình 3.5: Ảnh chụp nhật ký HTTP Server trên máy host (192.168.153.1:8000) ghi nhận GET /admin_tool.hta và 2 lần GET /marker.txt từ máy ảo.", width_cm=14.0)
+    add_figure(doc, IMG_LAB_VM, "Hình 3.4: Ảnh chụp phiên kiểm chứng ngày 09/12/2026 trên máy ảo Windows 10 (PowerShell thực thi V02/cu.exe và danh sách sự kiện Sysmon EID 1, 3, 5, 11 trong Event Viewer).", width_cm=14.5)
+    add_figure(doc, IMG_LAB_HTTP, "Hình 3.5: Ảnh chụp phiên kiểm chứng ngày 09/12/2026 trên HTTP Server máy host (192.168.153.1:8000) ghi nhận GET /admin_tool.hta và 2 lần GET /marker.txt.", width_cm=14.0)
 
     add_body(
         doc,
-        "Các trích đoạn dưới đây được rút trực tiếp từ tệp sysmon_batch*.jsonl thu được trong lab nhằm bổ sung chi tiết chuỗi tiến trình, PE metadata và tệp tin sinh ra ở P02, P03, V02 và V04:"
+        "Vì khung Event Viewer ở Hình 3.4 hiển thị danh sách tổng quan, Trích đoạn 3.0 cung cấp chi tiết đầy đủ của chính sự kiện EID 1 (cu.exe lúc 15:39:33 ngày 09/12/2026) để đối chiếu trường PE OriginalFileName: CertUtil.exe; tiếp theo là các trích đoạn 3.1–3.3 rút trực tiếp từ tệp sysmon_batch*.jsonl (ngày 15/11/2026) của P02, P03, V02 và V04:"
+    )
+    add_code_block(
+        doc,
+        "Trích đoạn 3.0: Chi tiết sự kiện Sysmon EID 1 của cu.exe trong phiên chụp Hình 3.4 (09/12/2026)",
+        'Process Create (EID 1) | UtcTime: 2026-12-09 15:39:33.424 | ProcessId: 3452\n'
+        '  Image           : C:\\Users\\Public\\cu.exe\n'
+        '  OriginalFileName: CertUtil.exe   | Description: CertUtil.exe | Company: Microsoft Corporation\n'
+        '  CommandLine     : "C:\\Users\\Public\\cu.exe" -urlcache -split -f http://192.168.153.1:8000/marker.txt C:\\Users\\Public\\m.txt\n'
+        '  ParentImage     : C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID: 4860)\n'
+        '  Hashes          : SHA256=BF072F9A6A15B550B13AE86A4FBD3FA809D2A13236847AE9FA9A68F41386106E'
     )
     add_code_block(
         doc,
@@ -799,7 +829,23 @@ def build_report():
     add_sec(doc, "3.5. Quy trình thu thập và sự cố Windows Defender")
     add_body(
         doc,
-        "Dữ liệu được thu qua 3 đợt chính (batch1–batch3; mỗi đợt 20 vòng, revert về S2 giữa các đợt) và 1 phiên nền. Sau khi gộp 16.062 dòng log JSONL thô, bước khử trùng lặp theo bộ ba (EventId, ProcessGuid, Time) loại bỏ 8.740 bản ghi trùng (do batch3 bị lẫn log từ batch2), giữ lại đúng 7.322 sự kiện duy nhất gồm: 2.427 EID 1 (ProcessCreate), 492 EID 3 (NetworkConnect), 1.605 EID 11 (FileCreate) và 2.798 EID 22 (DNSQuery) — tổng 2.427 + 492 + 1.605 + 2.798 = 7.322. Toàn bộ 2.798 sự kiện EID 22 phát sinh chủ yếu từ các truy vấn DNS nền của dịch vụ Windows trong máy ảo và chưa đưa vào 18 đặc trưng tĩnh vì các kịch bản lab gọi thẳng IP nội bộ 192.168.153.1:8000 không cần phân giải tên miền."
+        "Dữ liệu được thu qua 3 đợt chính (batch1–batch3; mỗi đợt 20 vòng, revert về S2 giữa các đợt) và 1 phiên nền. Trong cấu hình sysmonconfig.xml (schema 4.90), các mục ProcessCreate (1), NetworkConnect (3) và DnsQuery (22) để onmatch=\"exclude\" rỗng (ghi toàn bộ), còn FileCreate (11) lọc theo \\Users\\, \\Temp\\, D05_Lab; lệnh PowerShell xuất log Get-WinEvent lọc đích danh 4 mã Id=1,3,11,22 (không xuất EID 5). Sau khi gộp 16.062 dòng JSONL thô và khử 8.740 bản ghi trùng (do batch3 lẫn log batch2), tập dữ liệu giữ lại đúng 7.322 sự kiện duy nhất gồm: 2.427 EID 1, 492 EID 3, 1.605 EID 11 và 2.798 EID 22 (tổng = 7.322). Bảng 3.5 thống kê 6 tên miền (QueryName) phổ biến nhất trong 2.798 sự kiện EID 22, xác nhận 0/2.798 truy vấn đến từ mshta.exe hoặc certutil.exe vì máy chủ lab gọi trực tiếp IP nội bộ 192.168.153.1:8000."
+    )
+    add_styled_table(
+        doc,
+        "Bảng 3.5: Thống kê 6 tên miền (QueryName) phổ biến nhất trong 2.798 sự kiện Sysmon EID 22",
+        ["Tên miền truy vấn (QueryName)", "Tiến trình phát sinh chủ yếu", "Số lượt", "Tỷ lệ"],
+        [
+            ["outlookmobile-office365-tas.msedge.net", "HxTsr.exe (Windows Communications Apps)", "2.327", "83,2%"],
+            ["slscr.update.microsoft.com", "svchost.exe (Windows Update)", "154", "5,5%"],
+            ["displaycatalog.mp.microsoft.com", "svchost.exe / WinStore.App.exe", "77", "2,8%"],
+            ["settings-win.data.microsoft.com", "svchost.exe (Windows Telemetry)", "43", "1,5%"],
+            ["config.edge.skype.com", "msedge.exe / MicrosoftEdgeUpdate.exe", "33", "1,2%"],
+            ["www.bing.com", "msedge.exe / Search", "30", "1,1%"],
+            ["Các tên miền nền Windows khác (0 từ LOLBins)", "svchost.exe, OneDrive, Sysmon64.exe...", "134", "4,8%"],
+        ],
+        col_widths_cm=[6.5, 5.7, 1.9, 1.9],
+        font_sz=10.5,
     )
     add_note_box(
         doc,
@@ -963,13 +1009,13 @@ def build_report():
     )
     add_body(
         doc,
-        "Phân tích sâu trường ParentCommandLine trong log Sysmon còn phơi bày một nguồn nhiễu quan trọng từ chính script chạy lab (runner.ps1): tất cả các kịch bản gọi trực tiếp từ cửa sổ PowerShell chạy runner.ps1 (B01–B04, BG, P02–P04, V02) đều có cùng độ dài cố định parent_cmdline_length = 60 (\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" ), trong khi các kịch bản bọc qua cmd /c hoặc powershell -NoProfile -c (P01 = 77, V01 = 81, V04 = 79, V03 = 125) đều dài hơn rõ rệt. Vì B05 (parent_cmdline_length = 87) là kịch bản benign duy nhất bị bọc qua cmd /c, mô hình Random Forest đã học nhầm dấu vết cấu trúc harness chạy lab này thành tín hiệu phân biệt độc hại — giải thích trực tiếp cả thứ hạng top 3 của parent_cmdline_length trên biểu đồ SHAP lẫn việc LOSO báo nhầm toàn bộ 60/60 mẫu B05."
+        "Phân tích sâu trường ParentCommandLine và cấu trúc các kịch bản mshta.exe trong dataset.csv cho thấy ảnh hưởng của script chạy lab (runner.ps1) lên nhiều đặc trưng tương quan cùng lúc: tất cả các kịch bản gọi trực tiếp từ PowerShell chạy runner.ps1 (B01–B04, BG, P02–P04, V02) đều có parent_cmdline_length = 60, trong khi các kịch bản bọc qua cmd /c hoặc powershell -NoProfile -c (P01 = 77, V01 = 81, V04 = 79, V03 = 125) dài hơn rõ rệt. Để kiểm chứng giả thuyết liệu riêng parent_cmdline_length có phải nguyên nhân gây 60 FP ở B05 hay không, tác giả chạy lại LOSO (eval_robustness.py) khi loại bỏ đặc trưng này: kết quả cho thấy bỏ parent_cmdline_length không làm giảm FP của B05 (vẫn giữ nguyên TP=300, FP=60 ở B05, FN=60 ở P04, F1=0.833); kể cả khi bỏ đồng thời cả parent_cmdline_length và parent_name, B05 vẫn bị báo nhầm 60/60 mẫu. Đối chiếu bảng đặc trưng của các kịch bản mshta.exe giải thích rõ hiện tượng này: do B05 chạy qua cmd /c mshta.exe ..., B05 đồng thời khác B04/BG và khớp P01/V01 trên cả 3 đặc trưng tương quan gồm parent_name (cmd.exe vs powershell.exe), parent_cmdline_length (87 vs 60) và cmdline_length (55 so với 76 của B04 do cmd /c không bung đầy đủ đường dẫn C:\\Windows\\system32\\mshta.exe), trong khi bộ 18 đặc trưng chưa có cột cmdline_target_in_programfiles. Như vậy, nhiễu cấu trúc từ harness runner.ps1 kết hợp với sự thiếu vắng đặc trưng ngữ nghĩa Program Files mới là nguyên nhân đa yếu tố khiến LOSO báo nhầm B05."
     )
 
     add_sec(doc, "5.6. Kiểm thử trực tiếp và phạm vi tái lập")
     add_body(
         doc,
-        "Dữ liệu log Sysmon (D05_data/), mã nguồn 9 script Python phía Host (parse_label.py, detector_rule.py, train.py, correlate.py, evaluate.py, ablation.py, shap_explain.py, eval_robustness.py và demo_live.py), mô hình model.joblib cùng tài liệu hướng dẫn (README.md, SAFETY_CHECKLIST.md) được lưu trữ tại kho GitHub (https://github.com/chituong1506/D05-LOLBins-Detection). Các tệp triển khai bên trong máy ảo (runner.ps1, runner_fix.ps1, sysmonconfig.xml và tệp mẫu .hta vô hại) hiện nằm trong snapshot S2_SCRIPTS_READY của máy ảo lab; việc chưa đưa các tệp này lên kho công khai là một hạn chế về khả năng tái lập đầu-cuối sẽ được bổ sung kèm cảnh báo an toàn ở phiên bản tiếp theo."
+        "Toàn bộ dữ liệu log Sysmon (D05_data/), mã nguồn 9 script Python phân tích phía Host (parse_label.py, detector_rule.py, train.py, correlate.py, evaluate.py, ablation.py, shap_explain.py, eval_robustness.py, demo_live.py), mô hình model.joblib, tài liệu hướng dẫn (README.md, SAFETY_CHECKLIST.md) cùng 3 tệp cấu hình và mô phỏng vô hại phía máy ảo (scripts/runner.ps1, scripts/sysmonconfig.xml, scripts/admin_tool.hta — kèm cảnh báo chỉ chạy trong VM cô lập) đều đã được công khai tại kho GitHub (https://github.com/chituong1506/D05-LOLBins-Detection). Chỉ còn hai tệp phụ trợ nhỏ của phiên thu bổ sung (runner_fix.ps1 cho batch4 và tệp đối chứng helpdesk.hta) đang lưu trong snapshot S2_SCRIPTS_READY."
     )
 
     # =========================================================================
@@ -1003,7 +1049,7 @@ def build_report():
     add_sec(doc, "6.4. Kết luận và hướng phát triển")
     add_body(
         doc,
-        "Đồ án D05 đã hoàn thành quy trình từ dựng lab cô lập an toàn, thu thập 7.322 sự kiện Sysmon, xây dựng và tinh chỉnh hệ thống phát hiện LOLBins 3 lớp đến tự phản biện định lượng bằng 20-seed (mean F1 = 0.789), Leave-One-Scenario-Out (F1 = 0.833, FPR = 19.7%), Ablation Study (phát hiện lệ thuộc \\markers\\ với Recall giảm còn 0.547) và SHAP (phát hiện nhiễu độ dài tiến trình cha từ script runner.ps1). Trong giai đoạn phát triển tiếp theo, hệ thống cần được cải tiến theo 4 hướng: (1) bổ sung đặc trưng ngữ nghĩa độc lập với harness chạy lab (cmdline_target_in_programfiles, entropy, mixed-case) và loại bỏ sự lệ thuộc vào đường dẫn \\markers\\; (2) công khai đầy đủ script lab (runner.ps1, sysmonconfig.xml, .hta) kèm cảnh báo an toàn và chạy đo thực nghiệm các biến thể bypass (-verifyctl, /decode, mshta inline) có đối chiếu HTTP access log; (3) mở rộng sang rundll32.exe, regsvr32.exe, bitsadmin.exe kèm Sysmon EID 7 (ImageLoad), công cụ phân tích PE và EID 22 (DNS); và (4) kết hợp AMSI/WDAC/ASR để tiến tới khả năng ngăn chặn chủ động (Prevention)."
+        "Đồ án D05 đã hoàn thành quy trình từ dựng lab cô lập an toàn, thu thập 7.322 sự kiện Sysmon, xây dựng và tinh chỉnh hệ thống phát hiện LOLBins 3 lớp đến tự phản biện định lượng bằng 20-seed (mean F1 = 0.789), Leave-One-Scenario-Out (F1 = 0.833, FPR = 19.7%), Ablation Study (phát hiện lệ thuộc \\markers\\ với Recall giảm còn 0.547) và kiểm chứng loại bỏ đặc trưng LOSO/SHAP (phát hiện cụm đặc trưng tương quan bị ảnh hưởng bởi cấu trúc harness runner.ps1). Trong giai đoạn phát triển tiếp theo, hệ thống cần được cải tiến theo 4 hướng: (1) bổ sung đặc trưng ngữ nghĩa độc lập với harness chạy lab (cmdline_target_in_programfiles, entropy, mixed-case) và loại bỏ sự lệ thuộc vào đường dẫn \\markers\\; (2) chạy đo thực nghiệm các biến thể bypass (-verifyctl, /decode, mshta inline) có đối chiếu HTTP access log để kiểm chứng nguyên nhân thiếu EID 3 ở V03/V04; (3) mở rộng sang rundll32.exe, regsvr32.exe, bitsadmin.exe kèm Sysmon EID 7 (ImageLoad), Process Monitor, phân tích PE và EID 22 (DNS); và (4) kết hợp AMSI/WDAC/ASR để tiến tới khả năng ngăn chặn chủ động (Prevention)."
     )
 
     # =========================================================================

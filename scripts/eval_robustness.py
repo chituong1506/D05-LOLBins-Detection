@@ -89,6 +89,41 @@ def main():
         f"P={m_nm['precision']:.3f} R={m_nm['recall']:.3f} F1={m_nm['f1']:.3f} FPR={m_nm['fpr']:.3f}"
     )
 
+    # 4. Thí nghiệm chạy lại LOSO khi bỏ parent_cmdline_length và cụm đặc trưng cha/độ dài
+    non_feats = {"Time", "ProcessGuid", "ParentProcessGuid", "Image", "CommandLine",
+                 "batch", "run_id", "scenario_id", "label", "user", "y"}
+    all_feats = [c for c in df.columns if c not in non_feats]
+    print("\n== 4. Kiểm chứng LOSO khi bỏ parent_cmdline_length / cụm đặc trưng tương quan ==")
+    for label, drops in [
+        ("Đủ 18 đặc trưng (Baseline)", []),
+        ("Bỏ parent_cmdline_length", ["parent_cmdline_length"]),
+        ("Bỏ parent_cmdline_length + parent_name", ["parent_cmdline_length", "parent_name"]),
+        ("Bỏ cả 2 độ dài (parent + cmdline)", ["parent_cmdline_length", "cmdline_length"]),
+        ("Bỏ cả 3 (parent_len + parent_name + cmd_len)", ["parent_cmdline_length", "parent_name", "cmdline_length"]),
+    ]:
+        feats = [c for c in all_feats if c not in drops]
+        p_loso = pd.Series(index=df.index, dtype=int)
+        for sid in sorted(df["scenario_id"].unique()):
+            tr = df[df["scenario_id"] != sid]
+            te = df[df["scenario_id"] == sid]
+            Xtr = pd.get_dummies(tr[feats])
+            Xte = pd.get_dummies(te[feats]).reindex(columns=Xtr.columns, fill_value=0)
+            clf = RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=42).fit(Xtr, tr["y"])
+            p_loso.loc[te.index] = clf.predict(Xte)
+        m_l = T.compute_metrics(df["y"].values, p_loso.values)
+        errs = df.loc[p_loso != df["y"], "scenario_id"].value_counts().to_dict()
+        print(
+            f"  {label:46s}: TP={m_l['tp']} FP={m_l['fp']} FN={m_l['fn']} TN={m_l['tn']} | "
+            f"F1={m_l['f1']:.3f} FPR={m_l['fpr']:.3f} | Lỗi={errs}"
+        )
+
+    # 5. Thống kê Top QueryName của sự kiện EID 22 (DNSQuery)
+    e22 = all_ev[all_ev["EventId"] == 22]
+    e22_lol = e22["Image"].fillna("").str.lower().str.contains("mshta|certutil|cu\\.exe|winword").sum()
+    print(f"\n== 5. Thống kê EID 22 (tổng={len(e22)}, từ LOLBins={e22_lol}) ==")
+    for qname, cnt in e22["QueryName"].value_counts().head(6).items():
+        print(f"  {qname:42s}: {cnt} ({cnt/len(e22)*100:.1f}%)")
+
 
 if __name__ == "__main__":
     main()

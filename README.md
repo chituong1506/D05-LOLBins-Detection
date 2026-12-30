@@ -37,6 +37,11 @@ D:\HK5_2026\NT230\Project\
     ├── train.py             — Lớp 2: RandomForest, chia theo scenario_id
     ├── correlate.py         — Lớp 3: chain/graph correlation
     ├── evaluate.py          — Tổng hợp & so sánh 3 lớp
+    ├── eval_robustness.py   — Kiểm định 20-seed, LOSO, ablation \\markers\\ & EID 22
+    ├── demo_live.py         — Demo kiểm thử trực tiếp 3 lớp (dữ liệu thật + nhập lệnh mới)
+    ├── runner.ps1           — [CHỈ CHẠY TRONG VM CÔ LẬP] Script chạy 13 kịch bản tự động
+    ├── sysmonconfig.xml     — [CHỈ CHẠY TRONG VM CÔ LẬP] Cấu hình Sysmon (schema 4.90)
+    ├── admin_tool.hta       — [CHỈ CHẠY TRONG VM CÔ LẬP] Mẫu HTA vô hại chỉ ghi marker text
     ├── dataset.csv                 (sinh ra)
     ├── rule_predictions.csv        (sinh ra)
     ├── ml_predictions.csv          (sinh ra)
